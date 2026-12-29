@@ -1,14 +1,17 @@
-MI FINANZAS — VERSIÓN 7.5
+MI FINANZAS — VERSIÓN 7.6
 
-Corrección de navegación:
-- Se eliminó el listener delegado/capture que se había añadido en iteraciones anteriores.
-- Cada botón del menú ahora tiene un único onclick directo que invoca window.show(id), actualiza el estado activo y cierra el drawer.
-- Se mantiene el azul del encabezado ligeramente más oscuro y menos saturado.
+Corrección definitiva del clic en el menú:
+- La capa oscura (drawerScrim) se movió dentro del contenedor .app, al mismo nivel que la barra lateral.
+- Ahora la barra lateral tiene un nivel de superposición superior al scrim, por lo que los botones reciben los clics.
+- El scrim sigue cubriendo el contenido de fondo y permite cerrar el menú al tocar fuera.
+- Se conserva la navegación directa a window.show().
+- Encabezado azul #31577f: más oscuro y menos saturado.
 
 Actualización:
-1. Exporta un respaldo JSON.
+1. Exporta un respaldo JSON desde Ajustes y datos.
 2. Extrae el ZIP.
-3. Sube index.html, manifest.json, sw.js e icons/ a la raíz del repositorio, reemplazando los anteriores.
-4. Confirma cambios y espera a GitHub Pages.
-5. Abre el sitio en Chrome y recarga, luego abre la PWA.
-No desinstales la aplicación ni borres sus datos locales.
+3. Sube index.html, manifest.json, sw.js y la carpeta icons a la raíz del repositorio, reemplazando los anteriores.
+4. Confirma cambios y espera a que GitHub Pages publique.
+5. Cierra completamente la PWA, abre la URL en Chrome y recarga; después abre el icono de Mi Finanzas.
+
+No desinstales la PWA ni borres los datos del sitio.
