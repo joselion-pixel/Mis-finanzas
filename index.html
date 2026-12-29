@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#142235"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mi Finanzas"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<title>Mi Finanzas — Administrador personal</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#718096;--line:#e6ebf0;--accent:#2563eb;--green:#16845b;--red:#c24141;--shadow:0 8px 28px rgba(22,34,51,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.side{background:#142235;color:#e8eef6;padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{font-size:20px;font-weight:750;padding:3px 10px}.brand span{color:#8fb4ff}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#b9c6d5;text-align:left;padding:12px 13px;border-radius:10px;font-weight:550}.nav button.active,.nav button:hover{background:#263b55;color:#fff}.side-note{margin-top:auto;color:#94a3b8;font-size:12px;padding:10px}
+main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:700}h1{font-size:28px;letter-spacing:-.8px;margin:3px 0 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;color:var(--ink);font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:hover{filter:brightness(.97)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.metric-label{color:var(--muted);font-size:13px;font-weight:600}.metric{font-size:25px;font-weight:760;letter-spacing:-.8px;margin:7px 0 2px}.positive{color:var(--green)}.negative{color:var(--red)}.sub,.small{font-size:12px;color:var(--muted)}.section{margin-top:19px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}.section-head h2{font-size:17px;margin:0}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.bars{display:grid;gap:13px;margin-top:12px}.barrow{display:grid;grid-template-columns:105px 1fr 85px;gap:10px;align-items:center;font-size:13px}.track{height:9px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:#5b8def}.amount{text-align:right;font-variant-numeric:tabular-nums}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--muted);font-weight:650}td:last-child,th:last-child{text-align:right}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#eef3fb;color:#365b91;font-size:11px;font-weight:650}.empty{padding:30px;text-align:center;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select{width:100%;padding:11px 12px;border:1px solid #dce3ea;border-radius:9px;background:white;color:var(--ink)}input:focus,select:focus{outline:2px solid #c8d9ff;border-color:#7da5f5}
+.modal{position:fixed;inset:0;background:#0d1725a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{background:white;border-radius:17px;padding:22px;width:min(520px,100%);box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.dialog h2{margin:0;font-size:19px}.close{border:0;background:#f0f3f7;border-radius:8px;padding:7px 10px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.view{display:none}.view.active{display:block}.notice{background:#eff6ff;border:1px solid #dbeafe;color:#294b7e;padding:12px 14px;border-radius:11px;font-size:13px;margin-top:14px}.budget-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:15px 0}.budget-row .track{grid-column:1/-1}.settings-list{display:grid;gap:12px}.setting{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.danger{color:var(--red)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17212b;color:#fff;padding:11px 17px;border-radius:10px;display:none;z-index:9;box-shadow:var(--shadow)}
+.period{display:flex;align-items:end;gap:9px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:15px;box-shadow:var(--shadow)}.period .field{min-width:135px}.period .field label{font-size:11px}.period select,.period input{padding:9px 10px}.period .dates{display:flex;gap:8px;flex-wrap:wrap}.period .range-label{margin-left:auto;align-self:center;color:var(--muted);font-size:12px}
+.type-tabs{display:flex;gap:8px;margin-bottom:13px}.type-tabs button{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:9px;font-weight:650}.type-tabs button.active{background:#eaf1ff;border-color:#b9cdfa;color:#204d9b}.filterline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.filterline input{max-width:220px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:12px 14px;gap:10px}.brand{padding:5px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:20px 13px}.top{align-items:flex-start;flex-direction:column}h1{font-size:24px}.grid{gap:9px}.card{padding:14px}.metric{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.barrow{grid-template-columns:85px 1fr 75px}.period .range-label{margin-left:0;width:100%}}
+
+/* Editorial refinement: preserve the existing navy, blue, green and neutral palette. */
+:root{
+ --bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#718096;--line:#e6ebf0;
+ --accent:#2563eb;--green:#16845b;--red:#c24141;
+ --shadow:0 5px 22px rgba(22,34,51,.045);
+ --sidebar:#142235;--sidebar-hover:#263b55;
+}
+body{font-family:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em}
+.app{grid-template-columns:250px minmax(0,1fr)}
+.side{background:var(--sidebar);padding:30px 18px 22px;gap:31px}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.7px;padding:4px 12px 8px}
+.brand span{color:#8fb4ff}
+.nav{gap:5px}
+.nav button{display:flex;align-items:center;gap:13px;min-height:45px;padding:10px 13px;border-radius:9px;font-size:13px;letter-spacing:0;font-weight:550;transition:background .16s ease,color .16s ease,transform .16s ease}
+.nav button:hover{transform:translateX(2px)}
+.nav button.active,.nav button:hover{background:var(--sidebar-hover);color:#fff}
+.nav-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-home{color:#8fb4ff}.c-income{color:#55c49a}.c-expenses{color:#f08b8b}.c-budgets{color:#b5c5dc}.c-goals{color:#e7c46f}.c-services{color:#7bc8dc}.c-pending{color:#c5a1ed}.c-analysis{color:#8fb4ff}.c-settings{color:#b7c2d1}
+.nav button.active .nav-icon{filter:brightness(1.12)}
+.side-note{font-size:11px;line-height:1.7;letter-spacing:.01em}
+main{padding:36px clamp(22px,4.3vw,62px);max-width:1580px}
+.top{margin-bottom:26px;align-items:flex-end}
+.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:700}
+h1{font-size:30px;letter-spacing:-1.15px;font-weight:700}
+h2{letter-spacing:-.35px}
+.card{border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.grid{gap:15px}
+.metric{font-size:27px;letter-spacing:-1.05px;font-weight:700;font-variant-numeric:tabular-nums}
+.metric-label{font-size:11px;letter-spacing:.025em;text-transform:uppercase}
+.sub,.small{line-height:1.55}
+.btn{background:var(--panel);border-radius:8px;padding:10px 14px;font-size:12px;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn:hover{transform:translateY(-1px);filter:none;background:#f7f9fc}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1f55d0}
+.period{background:var(--panel);border-radius:10px;box-shadow:none;padding:13px 15px;margin-bottom:18px}
+input,select{background:var(--panel);border-color:var(--line);border-radius:8px;padding:11px 12px}
+label{letter-spacing:.025em}
+.track{background:#edf1f5}
+.table-wrap table{border-collapse:separate;border-spacing:0}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+td{font-size:12px}
+.notice{border-radius:9px}
+.view.active{animation:editorialIn .2s ease both}
+@keyframes editorialIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.settings-list{margin-top:12px}
+.setting{padding:16px 0}
+.setting b{font-size:13px;letter-spacing:-.1px}
+.setting .small{margin-top:3px}
+#themeToggle{min-width:165px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7da5f5;outline-offset:2px}
+
+/* Dark mode keeps the same blue/navy identity while changing reading surfaces. */
+body.dark{
+ --bg:#101722;--panel:#182334;--ink:#e8eef6;--muted:#a0aec0;--line:#2b3a4d;
+ --accent:#5b8def;--green:#4bc28e;--red:#f07878;
+ --shadow:0 8px 28px rgba(0,0,0,.18);
+ --sidebar:#0b1421;--sidebar-hover:#1d3049;
+ color-scheme:dark;
+}
+body.dark .side{background:var(--sidebar)}
+body.dark .btn{background:#1b2a3d;color:var(--ink);border-color:var(--line)}
+body.dark .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+body.dark .btn:hover{background:#24364d}
+body.dark .period{background:var(--panel)}
+body.dark input,body.dark select{background:#111c2b;color:var(--ink);border-color:var(--line)}
+body.dark input::placeholder{color:#718096}
+body.dark .track{background:#2a394c}
+body.dark .pill{background:#263a55;color:#c9dcfa}
+body.dark .notice{background:#1b2c43;border-color:#304c70;color:#c8daf5}
+body.dark .type-tabs button{background:#1b2a3d;color:var(--ink);border-color:var(--line)}
+body.dark .type-tabs button.active{background:#243c61;border-color:#4169a8;color:#dce9ff}
+body.dark .dialog{background:var(--panel);color:var(--ink)}
+body.dark .close{background:#26364a;color:var(--ink)}
+body.dark .toast{background:#e8eef6;color:#17212b}
+body.dark .btn.danger{color:#ff9292}
+body.dark .positive{color:var(--green)}
+body.dark .negative{color:var(--red)}
+body.dark .barrow .track{background:#2b3a4d}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{padding:13px 15px 10px;gap:9px}
+ .brand{padding:4px 7px}
+ .nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}
+ .nav button{white-space:nowrap;min-height:40px;padding:8px 11px;gap:8px}
+ .nav button:hover{transform:none}
+ .nav-icon{width:17px;height:17px;flex-basis:17px}
+ .side-note{display:none}
+}
+@media(max-width:520px){
+ main{padding:21px 13px}
+ .top{align-items:flex-start;flex-direction:column}
+ h1{font-size:25px}
+ .card{padding:15px}
+ .metric{font-size:22px}
+ .nav button{font-size:12px}
+ #themeToggle{min-width:0}
+}
+
+/* Compact editorial sidebar and purpose-built mobile layout */
+@media(min-width:901px){
+ .app{grid-template-columns:218px minmax(0,1fr)}
+ .side{position:sticky;top:0;height:100vh;min-height:100vh;padding:27px 13px 18px;gap:27px}
+ .brand{padding:4px 11px 7px;font-size:18px}
+ .nav{gap:4px}
+ .nav button{min-height:42px;padding:9px 11px;gap:11px;font-size:12.5px;border-radius:8px}
+ .nav-icon{width:18px;height:18px;flex-basis:18px}
+ .side-note{padding:9px 11px}
+ main{padding-top:34px}
+}
+@media(max-width:900px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .app{display:block;min-height:100vh}
+ .side{
+  position:sticky;top:0;z-index:30;height:auto;min-height:0;width:100%;
+  display:block;padding:12px 17px 11px;gap:0;
+  background:var(--sidebar);box-shadow:0 5px 18px rgba(8,18,32,.13)
+ }
+ .brand{font-size:17px;padding:1px 2px 9px;line-height:1.25}
+ .nav{
+  display:flex;align-items:stretch;gap:5px;overflow-x:auto;overflow-y:hidden;
+  padding:0 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain
+ }
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{
+  display:flex;flex:0 0 auto;flex-direction:column;justify-content:center;align-items:center;
+  gap:4px;min-width:68px;min-height:54px;padding:6px 9px;
+  border-radius:8px;font-size:10px;line-height:1.15;text-align:center;
+  white-space:nowrap;letter-spacing:0
+ }
+ .nav button span{display:block}
+ .nav-icon{width:19px;height:19px;flex:0 0 19px}
+ .nav button:hover{transform:none}
+ .side-note{display:none}
+ main{width:100%;max-width:none;padding:23px 20px 30px;margin:0}
+ .top{align-items:center;flex-wrap:wrap;margin-bottom:19px}
+ .top>div:first-child{min-width:0}
+ .top .actions{width:100%;justify-content:flex-start}
+ .period{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+ .period>.field{flex:1 1 170px;min-width:0}
+ .period .dates{flex:2 1 250px;display:flex;gap:9px}
+ .period .dates .field{min-width:0;flex:1}
+ .period .range-label{flex:1 1 100%;margin:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .card{min-width:0}
+ .table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .table-wrap table{min-width:650px}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .field.full{grid-column:1/-1}
+ .dialog{max-width:min(560px,calc(100vw - 30px))}
+}
+@media(max-width:600px){
+ body{font-size:14px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .side{padding:10px 11px 8px}
+ .brand{font-size:16px;padding:0 3px 7px}
+ .nav{gap:3px;margin:0 -2px}
+ .nav button{min-width:64px;min-height:51px;padding:5px 7px;font-size:9.5px;gap:3px}
+ .nav-icon{width:18px;height:18px;flex-basis:18px}
+ main{padding:19px 13px 27px}
+ .top{align-items:flex-start;gap:12px;margin-bottom:16px}
+ .eyebrow{font-size:9px;letter-spacing:1.2px}
+ h1{font-size:24px;letter-spacing:-.8px;line-height:1.2}
+ .top .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .top .actions .btn{padding:10px 8px;font-size:11px;white-space:normal;line-height:1.25}
+ .period{padding:12px;gap:9px}
+ .period>.field{flex-basis:100%}
+ .period .dates{flex-basis:100%;gap:7px}
+ .period .dates .field{width:50%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{padding:13px;border-radius:11px}
+ .metric{font-size:20px;letter-spacing:-.7px;overflow-wrap:anywhere}
+ .metric-label{font-size:10px;line-height:1.35}
+ .sub,.small{font-size:11px}
+ .section{margin-top:14px}
+ .section-head{align-items:flex-start}
+ .section-head h2{font-size:15px}
+ .two{gap:10px}
+ .formgrid{grid-template-columns:1fr;gap:11px}
+ .field.full{grid-column:auto}
+ input,select{min-height:43px;font-size:16px}
+ .btn{min-height:40px}
+ .barrow{grid-template-columns:minmax(72px,90px) minmax(45px,1fr) minmax(60px,75px);gap:7px;font-size:11px}
+ .bars{gap:11px}
+ .table-wrap table{min-width:620px}
+ .settings-list .setting{gap:12px;align-items:flex-start}
+ .settings-list .setting>div{min-width:0}
+ #themeToggle{min-width:125px;white-space:normal;line-height:1.25}
+ .dialog{width:calc(100vw - 22px);max-height:calc(100dvh - 24px);overflow:auto;padding:17px}
+}
+@media(max-width:360px){
+ .nav button{min-width:59px;padding-left:5px;padding-right:5px;font-size:9px}
+ .grid{gap:7px}
+ .card{padding:11px}
+ .metric{font-size:18px}
+ .top .actions .btn{font-size:10px}
+}
+</style></head>
+<body><div class="app">
+<aside class="side"><div class="brand">Mi <span>Finanzas</span></div><nav class="nav" aria-label="Navegación">
+<button class="active" data-view="home"><svg class="nav-icon c-home" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Resumen</span></button><button data-view="income"><svg class="nav-icon c-income" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 10 10l4 4 6-7"/><path d="M14 7h6v6"/></svg><span>Ingresos</span></button><button data-view="expenses"><svg class="nav-icon c-expenses" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 10 14l4-4 6 7"/><path d="M14 17h6v-6"/></svg><span>Gastos</span></button><button data-view="budgets"><svg class="nav-icon c-budgets" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg><span>Presupuestos</span></button><button data-view="goals"><svg class="nav-icon c-goals" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Metas de ahorro</span></button><button data-view="services"><svg class="nav-icon c-services" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v3M16 3.5v3M4 10h16M8 14h3m2 0h3"/></svg><span>Servicios</span></button><button data-view="pending"><svg class="nav-icon c-pending" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Pendientes</span></button><button data-view="analysis"><svg class="nav-icon c-analysis" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V11m5 8.5V5m5 14.5v-6m5 6V8"/></svg><span>Hábitos financieros</span></button><button data-view="settings"><svg class="nav-icon c-settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.8 1.8-1.9-1.1-.2-.1a7.7 7.7 0 0 1-1.5.6l-.1.2-.5 2.1h-2.6l-.5-2.1-.1-.2a7.7 7.7 0 0 1-1.5-.6l-.2.1-1.9 1.1-1.8-1.8 1.1-1.9.1-.2a7.7 7.7 0 0 1-.6-1.5l-.2-.1L4.2 13v-2.6l2.1-.5.2-.1a7.7 7.7 0 0 1 .6-1.5L7 8.1 5.9 6.2 7.7 4.4l1.9 1.1.2.1a7.7 7.7 0 0 1 1.5-.6l.1-.2.5-2.1h2.6l.5 2.1.1.2a7.7 7.7 0 0 1 1.5.6l.2-.1 1.9-1.1 1.8 1.8-1.1 1.9-.1.2a7.7 7.7 0 0 1 .6 1.5l.2.1 2.1.5V13l-2.1.5-.2.1a7.7 7.7 0 0 1-.6 1.4Z"/></svg><span>Ajustes y datos</span></button>
+</nav><div class="side-note">Tus finanzas, con claridad.<br>Datos guardados en este navegador.</div></aside>
+<main>
+<header class="top"><div><div class="eyebrow" id="todayLabel">PANEL FINANCIERO</div><h1 id="pageTitle">Resumen general</h1></div><div class="actions"><button class="btn" id="exportBtn">↓ Exportar respaldo</button><button class="btn primary" id="addBtn">＋ Nuevo movimiento</button></div></header>
+
+<div class="period" id="periodBar">
+ <div class="field"><label for="periodPreset">Periodo</label><select id="periodPreset"><option value="week">Esta semana</option><option value="month" selected>Este mes</option><option value="last7">Últimos 7 días</option><option value="last30">Últimos 30 días</option><option value="custom">Personalizado</option><option value="all">Todo el historial</option></select></div>
+ <div class="dates" id="customDates" hidden><div class="field"><label for="dateFrom">Desde</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">Hasta</label><input type="date" id="dateTo"></div></div>
+ <span class="range-label" id="rangeLabel">Periodo seleccionado</span>
+</div>
+
+<section class="view active" id="home">
+ <div class="grid">
+ <div class="card"><div class="metric-label">Ingresos del periodo</div><div class="metric positive" id="incomeMetric">$0</div><div class="sub">Entradas registradas</div></div>
+ <div class="card"><div class="metric-label">Gastos del periodo</div><div class="metric negative" id="expenseMetric">$0</div><div class="sub">Salidas registradas</div></div>
+ <div class="card"><div class="metric-label">Balance del periodo</div><div class="metric" id="balanceMetric">$0</div><div class="sub">Ingresos menos gastos y ahorro</div></div>
+ <div class="card"><div class="metric-label">Ahorro registrado</div><div class="metric" id="savingMetric">$0</div><div class="sub">Aportaciones a metas</div></div></div>
+ <div class="two section"><div class="card"><div class="section-head"><h2>Gastos por categoría</h2><span class="small" id="periodName"></span></div><div id="categoryBars" class="bars"></div></div><div class="card"><div class="section-head"><h2>Presupuestos mensuales</h2><button class="btn" data-goto="budgets">Administrar</button></div><div id="budgetSummary"></div></div></div>
+ <div class="card section"><div class="section-head"><h2>Movimientos recientes</h2><span class="small">Todos los tipos</span></div><div class="table-wrap" id="recentTable"></div></div>
+ <div class="notice">El resumen y sus totales respetan el periodo seleccionado. Cambia el filtro superior para consultar una semana, mes o intervalo personalizado.</div>
+</section>
+
+<section class="view" id="income">
+ <div class="type-tabs"><button class="active" disabled>Ingresos</button></div>
+ <div class="grid" style="margin-bottom:14px"><div class="card"><div class="metric-label">Total de ingresos</div><div class="metric positive" id="incomeTotal">$0</div><div class="sub" id="incomeCount">0 registros</div></div><div class="card"><div class="metric-label">Promedio por ingreso</div><div class="metric" id="incomeAverage">$0</div><div class="sub">En el periodo seleccionado</div></div></div>
+ <div class="card"><div class="section-head"><h2>Detalle de ingresos</h2><div class="filterline"><input id="incomeSearch" placeholder="Buscar ingreso…"><button class="btn primary" id="addIncome">＋ Añadir ingreso</button></div></div><div class="table-wrap" id="incomeTable"></div></div>
+</section>
+
+<section class="view" id="expenses">
+ <div class="grid" style="margin-bottom:14px"><div class="card"><div class="metric-label">Total gastado</div><div class="metric negative" id="expenseTotal">$0</div><div class="sub" id="expenseCount">0 registros</div></div><div class="card"><div class="metric-label">Promedio por gasto</div><div class="metric" id="expenseAverage">$0</div><div class="sub">En el periodo seleccionado</div></div><div class="card"><div class="metric-label">Gasto diario promedio</div><div class="metric" id="expenseDaily">$0</div><div class="sub">Por día natural del periodo</div></div></div>
+ <div class="card"><div class="section-head"><h2>Detalle de gastos</h2><div class="filterline"><input id="expenseSearch" placeholder="Buscar gasto…"><select id="expenseCategoryFilter"><option value="all">Todas las categorías</option></select><button class="btn primary" id="addExpense">＋ Añadir gasto</button></div></div><div class="table-wrap" id="expenseTable"></div></div>
+</section>
+
+<section class="view" id="budgets"><div class="card"><div class="section-head"><h2>Límites mensuales por categoría</h2><button class="btn primary" id="budgetBtn">＋ Añadir presupuesto</button></div><div id="budgetList"></div><div class="notice">Los presupuestos se calculan por mes calendario, independientemente del filtro temporal superior.</div></div></section>
+
+<section class="view" id="goals">
+ <div class="notice">Las metas son objetivos de seguimiento. Puedes modificar manualmente el acumulado sin generar un movimiento de ingreso o gasto. Así puedes registrar ahorros que ya tenías antes de empezar a usar la aplicación.</div>
+ <div class="card section">
+  <div class="section-head"><h2>Nueva meta de ahorro</h2></div>
+  <form id="goalForm"><div class="formgrid">
+   <div class="field"><label for="goalName">Nombre de la meta</label><input id="goalName" required maxlength="80" placeholder="Ej. Viaje, computadora, fondo de emergencia"></div>
+   <div class="field"><label for="goalTarget">Cantidad objetivo (MXN)</label><input id="goalTarget" type="number" min="0.01" step="0.01" required placeholder="15000"></div>
+   <div class="field"><label for="goalCurrent">Cantidad acumulada actualmente (MXN)</label><input id="goalCurrent" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label for="goalDate">Fecha objetivo (opcional)</label><input id="goalDate" type="date"></div>
+   <div class="field full"><label for="goalNotes">Notas (opcional)</label><input id="goalNotes" maxlength="160" placeholder="Detalles del objetivo"></div>
+  </div><div class="dialog-actions"><button class="btn primary" type="submit">＋ Crear meta</button></div></form>
+ </div>
+ <div class="grid section" id="goalSummary"></div>
+ <div class="section" id="goalList"></div>
+</section>
+
+<section class="view" id="services">
+ <div class="notice">Registra suscripciones y servicios periódicos. La fecha indica la próxima renovación. Renovar y registrar pago crea un gasto real en tus movimientos y avanza la fecha de renovación.</div>
+ <div class="card section"><div class="section-head"><h2>Añadir servicio</h2></div>
+  <form id="serviceForm"><div class="formgrid">
+   <div class="field"><label for="serviceName">Nombre del servicio</label><input id="serviceName" required maxlength="80" placeholder="Ej. Internet, plataforma de streaming"></div>
+   <div class="field"><label for="serviceCost">Costo por renovación (MXN)</label><input id="serviceCost" type="number" min="0.01" step="0.01" required placeholder="199"></div>
+   <div class="field"><label for="serviceFrequency">Periodicidad</label><select id="serviceFrequency"><option value="weekly">Semanal</option><option value="monthly" selected>Mensual</option><option value="quarterly">Cada 3 meses</option><option value="yearly">Anual</option></select></div>
+   <div class="field"><label for="serviceNext">Próxima renovación</label><input id="serviceNext" type="date" required></div>
+   <div class="field"><label for="serviceCategory">Categoría del gasto</label><select id="serviceCategory"><option>Servicios</option><option>Tecnología</option><option>Ocio</option><option>Estudios</option><option>Otros</option></select></div>
+   <div class="field"><label for="serviceNotes">Notas (opcional)</label><input id="serviceNotes" maxlength="120" placeholder="Cuenta, forma de pago, etc."></div>
+  </div><div class="dialog-actions"><button class="btn primary" type="submit">＋ Añadir servicio</button></div></form>
+ </div>
+ <div class="grid section" id="serviceSummary"></div>
+ <div class="card section"><div class="section-head"><h2>Servicios registrados</h2><span class="small">Ordenados por próxima renovación</span></div><div class="table-wrap" id="serviceList"></div></div>
+</section>
+
+<section class="view" id="pending">
+ <div class="notice">Aquí puedes anotar pagos que todavía no has realizado. No afectan tus gastos ni tu balance hasta que los marques como pagados.</div>
+ <div class="card section"><div class="section-head"><h2>Añadir gasto pendiente</h2></div>
+  <form id="pendingForm"><div class="formgrid">
+   <div class="field"><label for="pendingName">Concepto</label><input id="pendingName" required maxlength="100" placeholder="Ej. Pago de internet, inscripción"></div>
+   <div class="field"><label for="pendingAmount">Importe (MXN)</label><input id="pendingAmount" type="number" min="0.01" step="0.01" required placeholder="500"></div>
+   <div class="field"><label for="pendingDue">Fecha límite (opcional)</label><input id="pendingDue" type="date"></div>
+   <div class="field"><label for="pendingCategory">Categoría</label><select id="pendingCategory"><option>Servicios</option><option>Vivienda</option><option>Estudios</option><option>Transporte</option><option>Salud</option><option>Otros</option></select></div>
+   <div class="field full"><label for="pendingNotes">Notas (opcional)</label><input id="pendingNotes" maxlength="160" placeholder="Información adicional"></div>
+  </div><div class="dialog-actions"><button class="btn primary" type="submit">＋ Guardar pendiente</button></div></form>
+ </div>
+ <div class="grid section" id="pendingSummary"></div>
+ <div class="card section"><div class="section-head"><h2>Pagos pendientes</h2><span class="small">Puedes marcarlos como pagados cuando corresponda</span></div><div class="table-wrap" id="pendingList"></div></div>
+</section>
+
+<section class="view" id="analysis">
+ <div class="notice">Este apartado interpreta tus registros para detectar patrones. Sus conclusiones dependen de que registres tus gastos con constancia; no supone que una compra sea innecesaria solo por ser pequeña o frecuente.</div>
+ <div class="grid section">
+  <div class="card"><div class="metric-label">Promedio diario gastado</div><div class="metric" id="dailyAvg">$0</div><div class="sub">Periodo seleccionado</div></div>
+  <div class="card"><div class="metric-label">Frecuencia de gastos</div><div class="metric" id="txCount">0</div><div class="sub" id="expenseFrequency">Movimientos registrados</div></div>
+  <div class="card"><div class="metric-label">Gasto más alto</div><div class="metric" id="largest">$0</div><div class="sub" id="largestName">Sin movimientos</div></div>
+  <div class="card"><div class="metric-label">Tasa de ahorro</div><div class="metric" id="savingRate">0%</div><div class="sub">Ahorro / ingresos</div></div>
+ </div>
+ <div class="two section">
+  <div class="card"><h2 style="font-size:17px">¿En qué se concentra tu gasto?</h2><div id="analysisBars" class="bars"></div><div class="small" id="categoryNarrative" style="margin-top:14px;line-height:1.7"></div></div>
+  <div class="card"><h2 style="font-size:17px">Lectura de tus finanzas</h2><div id="insights" class="small" style="line-height:1.8;margin-top:12px"></div></div>
+ </div>
+ <div class="two section">
+  <div class="card"><h2 style="font-size:17px">Gastos pequeños que se acumulan</h2><div class="metric" id="microTotal">$0</div><div class="sub" id="microShare">Microtransacciones en el periodo</div><div id="microInsight" class="small" style="line-height:1.7;margin-top:12px"></div></div>
+  <div class="card"><h2 style="font-size:17px">Restaurantes frente a alimentación</h2><div id="foodComparison" class="small" style="line-height:1.8;margin-top:12px"></div></div>
+ </div>
+ <div class="card section"><div class="section-head"><h2>Comparación con el periodo anterior</h2><span class="small" id="comparisonLabel"></span></div><div class="grid">
+  <div><div class="metric-label">Gasto anterior</div><div class="metric" id="previousSpend">$0</div></div>
+  <div><div class="metric-label">Cambio en gasto</div><div class="metric" id="spendChange">—</div></div>
+  <div><div class="metric-label">Días con gastos</div><div class="metric" id="activeSpendDays">0</div></div>
+  <div><div class="metric-label">Gasto por movimiento</div><div class="metric" id="averageExpense">$0</div></div>
+ </div></div>
+</section>
+
+<section class="view" id="settings"><div class="card"><h2 style="font-size:17px">Ajustes y apariencia</h2><div class="settings-list">
+ <div class="setting"><div><b>Apariencia</b><div class="small" id="themeDescription">Estás usando el tema claro.</div></div><button class="btn" id="themeToggle" type="button">Activar modo oscuro</button></div>
+ <div class="setting"><div><b>Exportar movimientos CSV</b><div class="small">Para abrirlos en Excel o Google Sheets.</div></div><button class="btn" id="csvBtn">Exportar CSV</button></div>
+ <div class="setting"><div><b>Exportar movimientos CSV</b><div class="small">Para abrirlos en Excel o Google Sheets.</div></div><button class="btn" id="csvBtn">Exportar CSV</button></div>
+ <div class="setting"><div><b>Descargar respaldo completo</b><div class="small">Incluye movimientos, presupuestos, metas, servicios y pagos pendientes.</div></div><button class="btn" id="jsonBtn">Descargar JSON</button></div>
+ <div class="setting"><div><b>Restaurar respaldo</b><div class="small">Importa un archivo JSON exportado anteriormente.</div></div><button class="btn" id="importBtn">Importar archivo</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div>
+ <div class="setting"><div><b>Eliminar todos los datos</b><div class="small">Esta acción no se puede deshacer. Exporta antes una copia.</div></div><button class="btn danger" id="clearBtn">Borrar datos</button></div>
+ </div><div class="notice">Privacidad: esta versión guarda la información en el almacenamiento local de este navegador. Exporta respaldos para conservar tus datos.</div></div></section>
+</main></div>
+
+<div class="modal" id="txModal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Nuevo movimiento</h2><button class="close" id="closeModal">✕</button></div>
+<form id="txForm"><div class="formgrid"><div class="field"><label for="type">Tipo</label><select id="type"><option value="expense">Gasto</option><option value="income">Ingreso</option><option value="saving">Ahorro</option></select></div><div class="field"><label for="amount">Importe (MXN)</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="150.00"></div><div class="field"><label for="category">Categoría</label><select id="category"></select></div><div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div><div class="field full"><label for="description">Descripción</label><input id="description" maxlength="100" required placeholder="Ej. Compra de supermercado"></div></div><div class="dialog-actions"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Guardar movimiento</button></div></form></div></div>
+<div class="modal" id="budgetModal"><div class="dialog"><div class="dialog-head"><h2>Configurar presupuesto</h2><button class="close" id="closeBudget">✕</button></div><form id="budgetForm"><div class="formgrid"><div class="field"><label for="budgetCategory">Categoría</label><select id="budgetCategory"></select></div><div class="field"><label for="budgetAmount">Límite mensual (MXN)</label><input type="number" id="budgetAmount" min="1" step="1" required placeholder="3000"></div></div><div class="dialog-actions"><button type="button" class="btn" id="cancelBudget">Cancelar</button><button class="btn primary">Guardar presupuesto</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={expense:["Alimentación","Restaurantes","Transporte","Vivienda","Servicios","Estudios","Salud","Ocio","Tecnología","Microtransacciones","Ropa","Otros"],income:["Apoyo familiar","Beca","Trabajo","Venta","Otros ingresos"],saving:["Ahorro general","Fondo de emergencia","Meta personal"]};
+const KEY="mi-finanzas-v1";let data={transactions:[{id:"seed-150",type:"expense",amount:150,category:"Alimentación",date:"2026-12-28",description:"Compra de supermercado"}],budgets:{"Alimentación":2800,"Transporte":600,"Servicios":1000,"Estudios":500},goals:[],services:[],pending:[]};
+let editing=null,activeView="home",range={from:"",to:""};
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:2}).format(n||0);
+const today=()=>{const d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function iso(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function shift(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function startWeek(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(Array.isArray(p.transactions)&&p.budgets)data=p}if(!data.budgets)data.budgets={};if(!Array.isArray(data.transactions))data.transactions=[];data.transactions=data.transactions.map(t=>({...t,category:t.category||"Otros"}));if(!Array.isArray(data.goals))data.goals=[];if(!Array.isArray(data.services))data.services=[];if(!Array.isArray(data.pending))data.pending=[];}catch(e){toast("No se pudo leer el respaldo local.")}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
+function fmtDate(s){return parseDate(s).toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"})}
+function typeName(t){return {expense:"Gasto",income:"Ingreso",saving:"Ahorro"}[t]||t}
+function inRange(t){return (!range.from||t.date>=range.from)&&(!range.to||t.date<=range.to)}
+function periodTransactions(){return data.transactions.filter(inRange)}
+function sum(list,type){return list.filter(t=>t.type===type).reduce((a,t)=>a+Number(t.amount),0)}
+function dateSpan(){if(!range.from&&!range.to)return "Todo el historial";return `${fmtDate(range.from)} – ${fmtDate(range.to)}`}
+function setPeriod(){const p=$("periodPreset").value,now=parseDate(today());let from,to;
+ if(p==="week"){from=startWeek(now);to=shift(from,6)}else if(p==="month"){from=new Date(now.getFullYear(),now.getMonth(),1);to=new Date(now.getFullYear(),now.getMonth()+1,0)}else if(p==="last7"){to=now;from=shift(now,-6)}else if(p==="last30"){to=now;from=shift(now,-29)}else if(p==="all"){from=null;to=null}else{from=$("dateFrom").value?parseDate($("dateFrom").value):null;to=$("dateTo").value?parseDate($("dateTo").value):null}
+ range={from:from?iso(from):"",to:to?iso(to):""};$("customDates").hidden=p!=="custom";$("rangeLabel").textContent=dateSpan();render()}
+function row(t){const sign=t.type==="income"?"+":t.type==="saving"?"↗":"−";return `<tr><td>${fmtDate(t.date)}</td><td><b>${esc(t.description)}</b></td><td><span class="pill">${esc(t.category)}</span></td><td>${typeName(t.type)}</td><td class="${t.type==="income"?"positive":t.type==="expense"?"negative":""}">${sign}${money(t.amount)}</td><td><button class="btn" data-edit="${esc(t.id)}" style="padding:5px 8px">Editar</button> <button class="btn danger" data-delete="${esc(t.id)}" style="padding:5px 8px">×</button></td></tr>`}
+function table(items){return items.length?`<table><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th>Importe</th><th></th></tr></thead><tbody>${items.map(row).join("")}</tbody></table>`:`<div class="empty">No hay registros en este periodo.</div>`}
+function groupedExpenses(list){const g={};list.filter(t=>t.type==="expense").forEach(t=>g[t.category]=(g[t.category]||0)+Number(t.amount));return Object.entries(g).sort((a,b)=>b[1]-a[1])}
+function barsHTML(entries){if(!entries.length)return `<div class="empty">No hay gastos para mostrar.</div>`;const max=entries[0][1]||1;return entries.map(([n,v])=>`<div class="barrow"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span class="amount">${money(v)}</span></div>`).join("")}
+function render(){
+ const list=periodTransactions(),inc=sum(list,"income"),exp=sum(list,"expense"),sav=sum(list,"saving"),balance=inc-exp-sav,groups=groupedExpenses(list);
+ $("incomeMetric").textContent=money(inc);$("expenseMetric").textContent=money(exp);$("balanceMetric").textContent=money(balance);$("balanceMetric").className="metric "+(balance>=0?"positive":"negative");$("savingMetric").textContent=money(sav);
+ $("periodName").textContent=dateSpan();$("categoryBars").innerHTML=barsHTML(groups);
+ const monthNow=today().slice(0,7),monthItems=data.transactions.filter(t=>t.date.startsWith(monthNow)),monthGroups=groupedExpenses(monthItems);
+ const budgets=Object.entries(data.budgets);$("budgetSummary").innerHTML=budgets.length?budgets.slice(0,5).map(([cat,limit])=>{const spent=monthGroups.find(x=>x[0]===cat)?.[1]||0,pct=Math.min(100,spent/limit*100);return `<div class="budget-row"><span>${esc(cat)}</span><span class="small">${money(spent)} / ${money(limit)}</span><div class="track"><div class="fill" style="width:${pct}%;background:${spent>limit?"#d45b5b":"#5b8def"}"></div></div></div>`}).join(""):`<div class="empty">Aún no configuraste presupuestos.</div>`;
+ const sorted=[...list].sort((a,b)=>b.date.localeCompare(a.date));$("recentTable").innerHTML=table(sorted.slice(0,7));
+ const incomes=sorted.filter(t=>t.type==="income"),expenses=sorted.filter(t=>t.type==="expense");
+ $("incomeTotal").textContent=money(inc);$("incomeCount").textContent=`${incomes.length} ${incomes.length===1?"registro":"registros"}`;$("incomeAverage").textContent=money(incomes.length?inc/incomes.length:0);$("incomeTable").innerHTML=table(incomes.filter(t=>t.description.toLowerCase().includes($("incomeSearch").value.toLowerCase())));
+ $("expenseTotal").textContent=money(exp);$("expenseCount").textContent=`${expenses.length} ${expenses.length===1?"registro":"registros"}`;$("expenseAverage").textContent=money(expenses.length?exp/expenses.length:0);
+ const dayCount=range.from&&range.to?Math.max(1,Math.round((parseDate(range.to)-parseDate(range.from))/86400000)+1):Math.max(1,new Set(expenses.map(t=>t.date)).size);$("expenseDaily").textContent=money(exp/dayCount);
+ const catFilter=$("expenseCategoryFilter").value||"all";$("expenseTable").innerHTML=table(expenses.filter(t=>(catFilter==="all"||t.category===catFilter)&&t.description.toLowerCase().includes($("expenseSearch").value.toLowerCase())));
+ const opts=[...new Set(CATS.expense)].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");const old=$("expenseCategoryFilter").value;$("expenseCategoryFilter").innerHTML=`<option value="all">Todas las categorías</option>${opts}`;$("expenseCategoryFilter").value=old||"all";
+ const days=range.from&&range.to?Math.max(1,Math.round((parseDate(range.to)-parseDate(range.from))/86400000)+1):Math.max(1,new Set(list.map(t=>t.date)).size);
+ const largest=expenses.slice().sort((a,b)=>b.amount-a.amount)[0],micro=expenses.filter(t=>t.category==="Microtransacciones"),microSum=micro.reduce((a,t)=>a+Number(t.amount),0),restaurant=expenses.filter(t=>t.category==="Restaurantes").reduce((a,t)=>a+Number(t.amount),0),food=expenses.filter(t=>t.category==="Alimentación").reduce((a,t)=>a+Number(t.amount),0);
+ const activeDays=new Set(expenses.map(t=>t.date)).size,avgExpense=expenses.length?exp/expenses.length:0,top=groups[0],topShare=exp&&top?top[1]/exp*100:0;
+ $("dailyAvg").textContent=money(exp/days);$("txCount").textContent=expenses.length;$("expenseFrequency").textContent=`${activeDays} días con al menos un gasto`;$("largest").textContent=money(largest?.amount||0);$("largestName").textContent=largest?.description||"Sin gastos";$("savingRate").textContent=inc?Math.round(sav/inc*100)+"%":"0%";
+ $("analysisBars").innerHTML=barsHTML(groups);$("categoryNarrative").textContent=top?`${top[0]} concentra ${topShare.toFixed(1)}% de tus gastos en este periodo (${money(top[1])}). Es la categoría que más influye en tu gasto total.`:"Aún no hay gastos suficientes para identificar una categoría dominante.";
+ const over=budgets.filter(([cat,lim])=>(monthGroups.find(x=>x[0]===cat)?.[1]||0)>lim);
+ const repeated={};expenses.forEach(t=>{const k=t.description.trim().toLowerCase();if(k)repeated[k]=(repeated[k]||0)+1});const repeatedItems=Object.entries(repeated).filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $("insights").innerHTML=`• Ingresos: <b>${money(inc)}</b>; gastos: <b>${money(exp)}</b>; balance: <b>${money(balance)}</b>.<br>• Registraste <b>${expenses.length} gastos</b> en ${activeDays} días distintos; eso equivale a ${activeDays? (expenses.length/activeDays).toFixed(1):"0"} movimientos por día activo.<br>• Tu gasto promedio por movimiento fue de <b>${money(avgExpense)}</b>.<br>• ${repeatedItems.length?`Descripciones repetidas: ${repeatedItems.map(([n,c])=>`“${esc(n)}” (${c} veces)`).join(", ")}. Revisa si son gastos recurrentes o compras repetidas.`:"Todavía no se detectan descripciones repetidas."}<br>• ${over.length?`Presupuestos mensuales superados: ${over.map(x=>esc(x[0])).join(", ")}.`:"No hay presupuestos mensuales superados."}`;
+ $("microTotal").textContent=money(microSum);$("microShare").textContent=`${micro.length} compras · ${exp?(microSum/exp*100).toFixed(1):0}% del gasto total`;
+ $("microInsight").textContent=micro.length?`El importe medio por microtransacción es ${money(microSum/micro.length)}. Aunque cada compra sea pequeña, juntas representan ${money(microSum)} en el periodo. ${micro.length>=5?"La frecuencia ya permite que valga la pena revisar si son compras impulsivas o planeadas.":"Con más registros podrás identificar si se repiten con frecuencia."}`:"No has registrado microtransacciones en este periodo.";
+ $("foodComparison").innerHTML=`<b>Alimentación en casa:</b> ${money(food)}.<br><b>Restaurantes y comida fuera:</b> ${money(restaurant)}.<br>${food+restaurant?`La comida fuera representa ${(restaurant/(food+restaurant)*100).toFixed(1)}% del gasto combinado de estas dos categorías.`:"Registra gastos en ambas categorías para comparar tus hábitos."}`;
+ $("previousSpend").textContent="—";$("spendChange").textContent="—";$("comparisonLabel").textContent="Disponible para periodos delimitados";
+ if(range.from&&range.to){const span=Math.max(1,Math.round((parseDate(range.to)-parseDate(range.from))/86400000)+1),prevFrom=iso(shift(parseDate(range.from),-span)),prevTo=iso(shift(parseDate(range.from),-1)),prev=data.transactions.filter(t=>t.type==="expense"&&t.date>=prevFrom&&t.date<=prevTo),prevSum=prev.reduce((a,t)=>a+Number(t.amount),0),change=prevSum?((exp-prevSum)/prevSum*100):null;$("previousSpend").textContent=money(prevSum);$("spendChange").textContent=change===null?(exp?"Sin base anterior": "0%"):`${change>0?"+":""}${change.toFixed(1)}%`;$("spendChange").className="metric "+(change===null?"":change>0?"negative":"positive");$("comparisonLabel").textContent=`${fmtDate(prevFrom)} – ${fmtDate(prevTo)}`;}
+ $("activeSpendDays").textContent=activeDays;$("averageExpense").textContent=money(avgExpense);
+ $("budgetList").innerHTML=budgets.length?budgets.map(([cat,lim])=>{const spent=monthGroups.find(x=>x[0]===cat)?.[1]||0,pct=spent/lim*100;return `<div class="budget-row"><span><b>${esc(cat)}</b><br><span class="small">${pct.toFixed(0)}% utilizado este mes</span></span><span>${money(spent)} / ${money(lim)}</span><div class="track"><div class="fill" style="width:${Math.min(100,pct)}%;background:${pct>100?"#d45b5b":pct>80?"#d69a40":"#16845b"}"></div></div></div>`}).join(""):`<div class="empty">Añade un presupuesto para comenzar.</div>`;
+ renderGoals();renderServices();renderPending();
+}
+
+function renderGoals(){
+ const totalTarget=data.goals.reduce((s,g)=>s+Number(g.target||0),0),totalSaved=data.goals.reduce((s,g)=>s+Number(g.current||0),0);
+ $("goalSummary").innerHTML=[["Metas activas",data.goals.length],["Objetivo total",money(totalTarget)],["Acumulado total",money(totalSaved)],["Progreso global",totalTarget?`${Math.min(100,totalSaved/totalTarget*100).toFixed(1)}%`:"—"]].map(([l,v])=>`<div class="card"><div class="metric-label">${l}</div><div class="metric">${v}</div></div>`).join("");
+ $("goalList").innerHTML=data.goals.length?`<div class="grid">${data.goals.map(g=>{const pct=g.target?Math.min(100,Number(g.current||0)/Number(g.target)*100):0;return `<div class="card"><div class="section-head"><h2 style="font-size:17px">${esc(g.name)}</h2><button class="btn danger" data-goal-delete="${g.id}">Eliminar</button></div><div class="metric">${money(g.current)} <span class="small">de ${money(g.target)}</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="small" style="margin-top:7px">${pct.toFixed(1)}% completado${g.date?` · Fecha objetivo: ${fmtDate(g.date)}`:""}</div>${g.notes?`<p class="small">${esc(g.notes)}</p>`:""}<div class="filterline" style="margin-top:13px"><input type="number" min="0" step="0.01" placeholder="Nuevo acumulado" id="goal-value-${g.id}" style="max-width:160px"><button class="btn primary" data-goal-update="${g.id}">Actualizar acumulado</button></div></div>`}).join("")}</div>`:`<div class="card empty">Todavía no tienes metas. Crea una arriba para comenzar a dar seguimiento.</div>`;
+}
+const freqLabel={weekly:"Semanal",monthly:"Mensual",quarterly:"Cada 3 meses",yearly:"Anual"};
+function addFrequency(date,freq){const d=parseDate(date);if(freq==="weekly")d.setDate(d.getDate()+7);else if(freq==="monthly")d.setMonth(d.getMonth()+1);else if(freq==="quarterly")d.setMonth(d.getMonth()+3);else d.setFullYear(d.getFullYear()+1);return iso(d)}
+function renderServices(){
+ const total=data.services.reduce((s,x)=>s+Number(x.cost||0),0),due=data.services.filter(x=>x.next<=today()).length;
+ $("serviceSummary").innerHTML=[["Servicios activos",data.services.length],["Costo por ciclo",money(total)],["Renovaciones vencidas",due],["Próximas renovaciones",data.services.filter(x=>x.next>today()&&x.next<=iso(shift(parseDate(today()),7))).length]].map(([l,v])=>`<div class="card"><div class="metric-label">${l}</div><div class="metric">${v}</div></div>`).join("");
+ const rows=data.services.slice().sort((a,b)=>a.next.localeCompare(b.next)).map(s=>`<tr><td><b>${esc(s.name)}</b>${s.notes?`<div class="small">${esc(s.notes)}</div>`:""}</td><td>${money(s.cost)}</td><td>${freqLabel[s.frequency]||s.frequency}</td><td>${fmtDate(s.next)} ${s.next<today()?'<span class="pill">Vencido</span>':s.next===today()?'<span class="pill">Hoy</span>':""}</td><td><button class="btn primary" data-service-renew="${s.id}">Renovar y registrar</button> <button class="btn danger" data-service-delete="${s.id}">Eliminar</button></td></tr>`).join("");
+ $("serviceList").innerHTML=rows?`<table><thead><tr><th>Servicio</th><th>Costo</th><th>Frecuencia</th><th>Próxima renovación</th><th>Acciones</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">No has registrado servicios todavía.</div>`;
+}
+function renderPending(){
+ const open=data.pending.filter(p=>!p.paid),sum=open.reduce((s,p)=>s+Number(p.amount||0),0),late=open.filter(p=>p.due&&p.due<today()).length;
+ $("pendingSummary").innerHTML=[["Pagos por realizar",open.length],["Importe pendiente",money(sum)],["Vencidos",late],["Próximos 7 días",open.filter(p=>p.due&&p.due>=today()&&p.due<=iso(shift(parseDate(today()),7))).length]].map(([l,v])=>`<div class="card"><div class="metric-label">${l}</div><div class="metric">${v}</div></div>`).join("");
+ const rows=data.pending.slice().sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).map(p=>`<tr><td><b>${esc(p.name)}</b>${p.notes?`<div class="small">${esc(p.notes)}</div>`:""}</td><td>${money(p.amount)}</td><td>${esc(p.category)}</td><td>${p.due?fmtDate(p.due):"Sin fecha"} ${!p.paid&&p.due&&p.due<today()?'<span class="pill">Vencido</span>':""}</td><td>${p.paid?'<span class="pill">Pagado</span>':`<button class="btn primary" data-pending-paid="${p.id}">Marcar pagado</button>`} <button class="btn danger" data-pending-delete="${p.id}">Eliminar</button></td></tr>`).join("");
+ $("pendingList").innerHTML=rows?`<table><thead><tr><th>Concepto</th><th>Importe</th><th>Categoría</th><th>Vencimiento</th><th>Estado / acciones</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">No tienes gastos pendientes.</div>`;
+}
+function show(view){activeView=view;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("pageTitle").textContent={home:"Resumen general",income:"Ingresos",expenses:"Gastos",budgets:"Presupuestos",analysis:"Hábitos financieros",goals:"Metas de ahorro",services:"Servicios",pending:"Gastos pendientes",settings:"Ajustes y datos"}[view];$("addBtn").textContent=view==="income"?"＋ Añadir ingreso":view==="expenses"?"＋ Añadir gasto":"＋ Nuevo movimiento";$ ("addBtn").style.display=["goals","services","pending","settings"].includes(view)?"none":"inline-block"}
+function fillCategories(){const type=$("type").value;$("category").innerHTML=CATS[type].map(x=>`<option>${esc(x)}</option>`).join("");$("budgetCategory").innerHTML=CATS.expense.map(x=>`<option>${esc(x)}</option>`).join("")}
+function openTx(t,forcedType){editing=t?.id||null;const type=forcedType||t?.type||"expense";$("modalTitle").textContent=t?"Editar movimiento":type==="income"?"Nuevo ingreso":type==="expense"?"Nuevo gasto":"Nuevo movimiento";$("type").value=type;fillCategories();if(t)$("category").value=t.category;$("amount").value=t?.amount??"";$("date").value=t?.date||today();$("description").value=t?.description||"";$("txModal").classList.add("open")}
+function closeTx(){$("txModal").classList.remove("open");editing=null}
+function download(name,content,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function backup(){download("mi-finanzas-respaldo.json",JSON.stringify(data,null,2),"application/json")}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>show(b.dataset.goto));
+$("periodPreset").onchange=setPeriod;$("dateFrom").onchange=()=>{if($("periodPreset").value==="custom")setPeriod()};$("dateTo").onchange=()=>{if($("periodPreset").value==="custom")setPeriod()};
+$("addBtn").onclick=()=>openTx(null,activeView==="income"?"income":activeView==="expenses"?"expense":null);$("addIncome").onclick=()=>openTx(null,"income");$("addExpense").onclick=()=>openTx(null,"expense");
+$("closeModal").onclick=$("cancelModal").onclick=closeTx;$("type").onchange=fillCategories;
+$("txForm").onsubmit=e=>{e.preventDefault();const t={id:editing||crypto.randomUUID(),type:$("type").value,amount:Number($("amount").value),category:$("category").value,date:$("date").value,description:$("description").value.trim()};if(editing)data.transactions=data.transactions.map(x=>x.id===editing?t:x);else data.transactions.push(t);persist();closeTx();toast(editing?"Movimiento actualizado":"Movimiento guardado")};
+document.addEventListener("click",e=>{const ed=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(ed){const t=data.transactions.find(x=>x.id===ed.dataset.edit);if(t)openTx(t)}if(del&&confirm("¿Eliminar este movimiento?")){data.transactions=data.transactions.filter(x=>x.id!==del.dataset.delete);persist();toast("Movimiento eliminado")}});
+$("incomeSearch").oninput=render;$("expenseSearch").oninput=render;$("expenseCategoryFilter").onchange=render;
+$("budgetBtn").onclick=()=>{$("budgetAmount").value="";$("budgetModal").classList.add("open")};$("closeBudget").onclick=$("cancelBudget").onclick=()=>$("budgetModal").classList.remove("open");
+$("budgetForm").onsubmit=e=>{e.preventDefault();data.budgets[$("budgetCategory").value]=Number($("budgetAmount").value);localStorage.setItem(KEY,JSON.stringify(data));$("budgetModal").classList.remove("open");render();toast("Presupuesto guardado")};
+$("exportBtn").onclick=backup;$("jsonBtn").onclick=backup;
+$("csvBtn").onclick=()=>{const lines=[["Fecha","Tipo","Importe_MXN","Categoria","Descripcion"],...data.transactions.map(t=>[t.date,typeName(t.type),t.amount,t.category,t.description])];download("movimientos-mi-finanzas.csv","\ufeff"+lines.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv;charset=utf-8")};
+$("importBtn").onclick=()=>$("fileInput").click();$("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!x.budgets)throw Error();if(confirm("La importación reemplazará los datos actuales. ¿Continuar?")){data=x;persist();toast("Respaldo restaurado")}}catch(err){toast("Archivo de respaldo no válido")}e.target.value=""};
+$("clearBtn").onclick=()=>{if(confirm("¿Seguro que deseas borrar todos tus movimientos y presupuestos?")){data={transactions:[],budgets:{},goals:[],services:[],pending:[]};persist();toast("Datos eliminados")}};
+
+$("serviceNext").value=today();$("pendingDue").min=today();
+$("goalForm").onsubmit=e=>{e.preventDefault();data.goals.push({id:crypto.randomUUID(),name:$("goalName").value.trim(),target:Number($("goalTarget").value),current:Number($("goalCurrent").value||0),date:$("goalDate").value,notes:$("goalNotes").value.trim()});persist();e.target.reset();$("goalCurrent").value="0";toast("Meta creada")};
+$("serviceForm").onsubmit=e=>{e.preventDefault();data.services.push({id:crypto.randomUUID(),name:$("serviceName").value.trim(),cost:Number($("serviceCost").value),frequency:$("serviceFrequency").value,next:$("serviceNext").value,category:$("serviceCategory").value,notes:$("serviceNotes").value.trim()});persist();e.target.reset();$("serviceNext").value=today();toast("Servicio añadido")};
+$("pendingForm").onsubmit=e=>{e.preventDefault();data.pending.push({id:crypto.randomUUID(),name:$("pendingName").value.trim(),amount:Number($("pendingAmount").value),due:$("pendingDue").value,category:$("pendingCategory").value,notes:$("pendingNotes").value.trim(),paid:false});persist();e.target.reset();toast("Gasto pendiente guardado")};
+document.addEventListener("click",e=>{
+ const gu=e.target.closest("[data-goal-update]"),gd=e.target.closest("[data-goal-delete]"),sr=e.target.closest("[data-service-renew]"),sd=e.target.closest("[data-service-delete]"),pp=e.target.closest("[data-pending-paid]"),pd=e.target.closest("[data-pending-delete]");
+ if(gu){const g=data.goals.find(x=>x.id===gu.dataset.goalUpdate),v=$(`goal-value-${gu.dataset.goalUpdate}`).value;if(g&&v!==""&&Number(v)>=0){g.current=Number(v);persist();toast("Acumulado actualizado")}else toast("Escribe una cantidad válida")}
+ if(gd&&confirm("¿Eliminar esta meta?")){data.goals=data.goals.filter(x=>x.id!==gd.dataset.goalDelete);persist();toast("Meta eliminada")}
+ if(sr){const s=data.services.find(x=>x.id===sr.dataset.serviceRenew);if(s&&confirm(`¿Registrar el pago de ${money(s.cost)} de ${s.name}? Se añadirá a tus gastos y se actualizará la próxima renovación.`)){data.transactions.push({id:crypto.randomUUID(),type:"expense",amount:Number(s.cost),category:s.category||"Servicios",date:today(),description:`Renovación: ${s.name}`});s.next=addFrequency(s.next<today()?today():s.next,s.frequency);persist();toast("Renovación registrada")}}
+ if(sd&&confirm("¿Eliminar este servicio?")){data.services=data.services.filter(x=>x.id!==sd.dataset.serviceDelete);persist();toast("Servicio eliminado")}
+ if(pp){const p=data.pending.find(x=>x.id===pp.dataset.pendingPaid);if(p&&!p.paid&&confirm(`¿Marcar "${p.name}" como pagado y registrar ${money(p.amount)} como gasto?`)){data.transactions.push({id:crypto.randomUUID(),type:"expense",amount:Number(p.amount),category:p.category||"Otros",date:today(),description:p.name});p.paid=true;p.paidDate=today();persist();toast("Pago registrado como gasto")}}
+ if(pd&&confirm("¿Eliminar este gasto pendiente?")){data.pending=data.pending.filter(x=>x.id!==pd.dataset.pendingDelete);persist();toast("Pendiente eliminado")}
+});
+
+function applyTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ const dark=theme==="dark";
+ $("themeToggle").textContent=dark?"Activar modo claro":"Activar modo oscuro";
+ $("themeDescription").textContent=dark?"Estás usando el tema oscuro.":"Estás usando el tema claro.";
+ try{localStorage.setItem("mi-finanzas-theme",theme)}catch(e){}
+}
+let savedTheme="light";try{savedTheme=localStorage.getItem("mi-finanzas-theme")||"light"}catch(e){}
+applyTheme(savedTheme);
+$("themeToggle").addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
+
+$("todayLabel").textContent=parseDate(today()).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+load();fillCategories();setPeriod();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body></html>

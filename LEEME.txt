@@ -1,0 +1,17 @@
+MI FINANZAS — PAQUETE PWA PARA ANDROID
+
+CONTENIDO
+- index.html: aplicación Mi Finanzas (diseño editorial v5).
+- manifest.json: nombre, iconos y configuración de instalación.
+- sw.js: caché de recursos para abrir la aplicación sin conexión tras la primera carga.
+- icons/: iconos de instalación.
+
+IMPORTANTE
+1. Publica TODO el contenido de esta carpeta en un alojamiento HTTPS (por ejemplo, GitHub Pages o Netlify).
+2. Abre la URL HTTPS en Google Chrome en Android.
+3. En el menú ⋮ de Chrome, elige "Instalar aplicación" o "Añadir a pantalla de inicio".
+4. Antes de migrar, exporta un respaldo JSON desde la versión anterior.
+5. En la nueva PWA, importa ese JSON desde Ajustes y datos.
+
+Los datos locales NO se sincronizan automáticamente entre Android y computadora.
+La fuente Inter se carga desde Google Fonts; si no hay internet, se utiliza la fuente alternativa del sistema.
