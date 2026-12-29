@@ -33,7 +33,8 @@ body{font-family:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFon
 .nav{gap:5px}
 .nav button{display:flex;align-items:center;gap:13px;min-height:45px;padding:10px 13px;border-radius:9px;font-size:13px;letter-spacing:0;font-weight:550;transition:background .16s ease,color .16s ease,transform .16s ease}
 .nav button:hover{transform:translateX(2px)}
-.nav button.active{background:#2563eb;color:#fff;box-shadow:inset 3px 0 0 #93c5fd}\n.nav button:hover{background:#263f60;color:#fff}
+.nav button.active{background:#2563eb;color:#fff;box-shadow:inset 3px 0 0 #93c5fd}
+.nav button:hover{background:#263f60;color:#fff}
 .nav-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-home{color:#8fb4ff}.c-income{color:#55c49a}.c-expenses{color:#f08b8b}.c-budgets{color:#b5c5dc}.c-goals{color:#e7c46f}.c-services{color:#7bc8dc}.c-pending{color:#c5a1ed}.c-analysis{color:#8fb4ff}.c-settings{color:#b7c2d1}
 .nav button.active .nav-icon{filter:brightness(1.12)}
@@ -219,7 +220,8 @@ body.dark .barrow .track{background:#2b3a4d}
 .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:20px}
 .app{display:block;min-height:100vh}.side{position:fixed;z-index:80;left:0;top:0;bottom:0;width:min(290px,84vw);height:100dvh;overflow:auto;transform:translateX(-105%);transition:transform .24s ease;box-shadow:12px 0 35px #07132330}
 body.drawer-open .side{transform:translateX(0)}.drawer-scrim{position:fixed;inset:0;background:#07132380;z-index:70;display:none}body.drawer-open .drawer-scrim{display:block}
-main{max-width:1580px}.top{align-items:center}.top-left{display:flex;align-items:center;gap:13px;min-width:0}\n.top-left>div:last-child{border-left:4px solid #2563eb;padding-left:12px;border-radius:2px}
+main{max-width:1580px}.top{align-items:center}.top-left{display:flex;align-items:center;gap:13px;min-width:0}
+.top-left>div:last-child{border-left:4px solid #2563eb;padding-left:12px;border-radius:2px}
 .period{display:flex;align-items:center;gap:9px}.period-label{font-size:12px;color:var(--muted);font-weight:700}.period-open strong{font-size:13px}
 .advice-card{margin-bottom:15px;padding:13px 16px;background:linear-gradient(120deg,#edf4ff,#f5f8fc);border:1px solid #dbe7f7;border-radius:12px;color:#294b7e}.advice-card b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
 .pie-layout{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:20px;align-items:center}.pie{width:min(210px,55vw);aspect-ratio:1;border-radius:50%;margin:auto;background:conic-gradient(#dbe3ee 0 100%);position:relative}.pie:after{content:"";position:absolute;inset:27%;background:var(--panel);border-radius:50%}.pie-legend{display:grid;gap:9px}.legend-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px}.legend-dot{width:10px;height:10px;border-radius:3px}
@@ -280,13 +282,74 @@ body.drawer-open .side{transform:translateX(0)!important}
 .top .menu-toggle{background:#fff!important;color:#142235!important;border-color:rgba(255,255,255,.55)!important}
 
 [hidden]{display:none!important}
+
+/* v7.7 refinements */
+.header-info{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(12,31,52,.22);color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.info-overlay{position:fixed;inset:0;z-index:12000;background:rgba(5,12,22,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.info-overlay[hidden]{display:none!important}
+.info-dialog{width:min(440px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.info-dialog p{line-height:1.65;color:var(--muted);margin:10px 0 0}
+body.dark .top{background:#203b55!important;color:#f3f7fc!important}
+body.dark .top h1{color:#f3f7fc!important}
+body.dark .top .eyebrow{color:#b8cce0!important}
+body.dark .advice-card{background:#1b2c43!important;border-color:#304c70!important;color:#d7e5f7!important}
+body.dark .advice-card b{color:#f0f5fb!important}
+body:not(.dark) .top{background:#31577f!important}
+.saving-free{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:10px;padding:2px 0}
+.saving-free .metric{font-size:clamp(20px,4vw,28px);line-height:1.2;overflow-wrap:normal;word-break:normal;white-space:nowrap}
+.saving-free .filterline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.saving-free .filterline input{width:100%;max-width:none!important;min-width:0}
+.saving-free .filterline button{white-space:nowrap}
+@media(max-width:600px){
+ .top .actions{display:flex;align-items:center;gap:7px}
+ .header-info{width:31px;height:31px;flex-basis:31px}
+ .saving-free{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px}
+ .saving-free .metric{font-size:clamp(19px,5vw,24px)}
+ .saving-free .filterline{grid-template-columns:1fr 1fr}
+ .saving-free .filterline button{padding-left:9px;padding-right:9px;font-size:12px}
+}
+\n
+/* v7.8: compact header info popover */
+.top{position:relative!important;overflow:visible!important;padding-right:52px!important}.top .actions{padding-right:35px!important}
+.header-info{position:absolute!important;top:11px!important;right:12px!important;width:25px!important;height:25px!important;
+ flex:0 0 25px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.38)!important;
+ background:rgba(14,35,56,.17)!important;color:rgba(255,255,255,.86)!important;font-size:12px!important;
+ font-weight:700!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ opacity:.82!important;cursor:pointer!important;z-index:30!important;padding:0!important}
+.header-info:hover,.header-info[aria-expanded="true"]{opacity:1!important;background:rgba(14,35,56,.36)!important}
+.info-overlay{position:absolute!important;inset:auto 10px auto auto!important;top:calc(100% + 8px)!important;
+ width:min(350px,calc(100vw - 46px))!important;height:auto!important;padding:0!important;margin:0!important;
+ display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;
+ background:transparent!important;z-index:12000!important;pointer-events:none!important}
+.info-overlay[hidden]{display:none!important}
+.info-dialog{width:100%!important;max-height:min(60vh,420px)!important;overflow:auto!important;
+ padding:15px 17px!important;border-radius:13px!important;background:var(--panel)!important;
+ color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
+ pointer-events:auto!important}
+.info-dialog h2{font-size:15px!important}
+.info-dialog p{font-size:13px!important;line-height:1.55!important;color:var(--muted)!important}
+.info-dialog .close{width:28px;height:28px}
+@media(max-width:600px){.header-info{top:10px!important;right:10px!important;width:23px!important;height:23px!important;font-size:11px!important}
+ .info-overlay{right:8px!important;width:min(330px,calc(100vw - 34px))!important}}
+
+[hidden]{display:none!important}
+
+/* v7.9 targeted finishing rules */
+.top{position:relative!important}
+.top .actions{display:none!important}
+.header-info{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;
+ width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;font-size:11px!important;
+ opacity:.78!important;z-index:4!important}
+.header-info:hover,.header-info[aria-expanded="true"]{opacity:1!important}
+
+[hidden]{display:none!important}
 </style></head>
 <body><div class="app"><div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="side"><div class="brand">Mi <span>Finanzas</span></div><nav class="nav" aria-label="Navegación">
 <button class="active" data-view="home"><svg class="nav-icon c-home" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Resumen</span></button><button data-view="income"><svg class="nav-icon c-income" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 10 10l4 4 6-7"/><path d="M14 7h6v6"/></svg><span>Ingresos</span></button><button data-view="expenses"><svg class="nav-icon c-expenses" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 10 14l4-4 6 7"/><path d="M14 17h6v-6"/></svg><span>Gastos</span></button><button data-view="budgets"><svg class="nav-icon c-budgets" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg><span>Presupuestos</span></button><button data-view="goals"><svg class="nav-icon c-goals" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Metas de ahorro</span></button><button data-view="services"><svg class="nav-icon c-services" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v3M16 3.5v3M4 10h16M8 14h3m2 0h3"/></svg><span>Servicios</span></button><button data-view="pending"><svg class="nav-icon c-pending" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Pendientes</span></button><button data-view="analysis"><svg class="nav-icon c-analysis" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V11m5 8.5V5m5 14.5v-6m5 6V8"/></svg><span>Hábitos financieros</span></button><button data-view="settings"><svg class="nav-icon c-settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.8 1.8-1.9-1.1-.2-.1a7.7 7.7 0 0 1-1.5.6l-.1.2-.5 2.1h-2.6l-.5-2.1-.1-.2a7.7 7.7 0 0 1-1.5-.6l-.2.1-1.9 1.1-1.8-1.8 1.1-1.9.1-.2a7.7 7.7 0 0 1-.6-1.5l-.2-.1L4.2 13v-2.6l2.1-.5.2-.1a7.7 7.7 0 0 1 .6-1.5L7 8.1 5.9 6.2 7.7 4.4l1.9 1.1.2.1a7.7 7.7 0 0 1 1.5-.6l.1-.2.5-2.1h2.6l.5 2.1.1.2a7.7 7.7 0 0 1 1.5.6l.2-.1 1.9-1.1 1.8 1.8-1.1 1.9-.1.2a7.7 7.7 0 0 1 .6 1.5l.2.1 2.1.5V13l-2.1.5-.2.1a7.7 7.7 0 0 1-.6 1.4Z"/></svg><span>Ajustes y datos</span></button>
 </nav><div class="side-note">Tus finanzas, con claridad.<br>Datos guardados en este navegador.</div></aside>
 <main>
-<header class="top"><div class="top-left"><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button><div><div class="eyebrow">PANEL FINANCIERO</div><h1 id="pageTitle">Resumen general</h1></div></div><div class="actions"><button class="btn primary" id="addBtn">＋ Nuevo movimiento</button></div></header>
+<header class="top"><div class="top-left"><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button><div><div class="eyebrow">PANEL FINANCIERO</div><h1 id="pageTitle">Resumen general</h1></div></div><div class="actions"><button class="btn primary" id="addBtn" style="display:none">＋ Nuevo movimiento</button></div><button class="header-info" id="sectionInfoBtn" type="button" aria-label="Información de esta sección" aria-expanded="false" title="Información">i</button><div class="info-overlay" id="sectionInfoOverlay" hidden><div class="info-dialog" role="dialog" aria-modal="false" aria-labelledby="sectionInfoTitle"><div class="section-head"><h2 id="sectionInfoTitle">Información</h2><button class="close" id="sectionInfoClose" type="button">✕</button></div><p id="sectionInfoText"></p></div></div></header>
 
 <div class="period" id="periodBar"><div id="customDates" hidden></div><span class="period-label">Periodo</span><button class="btn period-open" id="periodOpen"><strong id="periodCurrent">Este mes</strong> ▾</button><span class="range-label" id="rangeLabel"></span></div>
 
@@ -315,8 +378,8 @@ body.drawer-open .side{transform:translateX(0)!important}
 
 <section class="view" id="budgets"><div class="card"><div class="section-head"><h2>Límites mensuales por categoría</h2><button class="btn primary" id="budgetBtn">Editar presupuesto</button></div><div id="budgetList"></div><div class="notice">Los presupuestos se calculan por mes calendario, independientemente del filtro temporal superior.</div></div></section>
 
-<section class="view" id="goals"><div class="card section"><div class="section-head"><h2>Ahorro libre <button class="info-btn" title="Dinero apartado sin una meta concreta. Es independiente de tus movimientos y metas.">i</button></h2></div><div class="saving-free"><div><div class="metric" id="freeSavingMetric">$0</div><div class="small">Saldo sin destino asignado</div></div><div class="filterline"><input type="number" id="freeSavingAmount" min="0.01" step="0.01" style="max-width:125px"><button class="btn primary" id="freeSavingAdd">Añadir</button><button class="btn" id="freeSavingWithdraw">Retirar</button></div></div></div>
- <div class="notice">Las metas son objetivos de seguimiento. Puedes modificar manualmente el acumulado sin generar un movimiento de ingreso o gasto. Así puedes registrar ahorros que ya tenías antes de empezar a usar la aplicación.</div>
+<section class="view" id="goals"><div class="card section"><div class="section-head"><h2>Ahorro libre</h2></div><div class="saving-free"><div><div class="metric" id="freeSavingMetric">$0</div><div class="small">Saldo sin destino asignado</div></div><div class="filterline"><input type="number" id="freeSavingAmount" min="0.01" step="0.01" style="max-width:125px"><button class="btn primary" id="freeSavingAdd">Añadir</button><button class="btn" id="freeSavingWithdraw">Retirar</button></div></div></div>
+ 
  <div class="card section">
   <div class="section-head"><h2>Nueva meta de ahorro</h2></div>
   <form id="goalForm"><div class="formgrid">
@@ -332,7 +395,7 @@ body.drawer-open .side{transform:translateX(0)!important}
 </section>
 
 <section class="view" id="services">
- <div class="notice">Registra suscripciones y servicios periódicos. La fecha indica la próxima renovación. Renovar y registrar pago crea un gasto real en tus movimientos y avanza la fecha de renovación.</div>
+ 
  <div class="card section"><div class="section-head"><h2>Añadir servicio</h2></div>
   <form id="serviceForm"><div class="formgrid">
    <div class="field"><label for="serviceName">Nombre del servicio</label><input id="serviceName" required maxlength="80"></div>
@@ -348,7 +411,7 @@ body.drawer-open .side{transform:translateX(0)!important}
 </section>
 
 <section class="view" id="pending">
- <div class="notice">Aquí puedes anotar pagos que todavía no has realizado. No afectan tus gastos ni tu balance hasta que los marques como pagados.</div>
+ 
  <div class="card section"><div class="section-head"><h2>Añadir gasto pendiente</h2></div>
   <form id="pendingForm"><div class="formgrid">
    <div class="field"><label for="pendingName">Concepto</label><input id="pendingName" required maxlength="100"></div>
@@ -363,14 +426,14 @@ body.drawer-open .side{transform:translateX(0)!important}
 </section>
 
 <section class="view" id="analysis">
- <div class="notice">Este apartado interpreta tus registros para detectar patrones. Sus conclusiones dependen de que registres tus gastos con constancia; no supone que una compra sea innecesaria solo por ser pequeña o frecuente.</div>
+ 
  <div class="grid section">
   <div class="card"><div class="metric-label">Promedio diario gastado</div><div class="metric" id="dailyAvg">$0</div><div class="sub">Periodo seleccionado</div></div>
   <div class="card"><div class="metric-label">Frecuencia de gastos</div><div class="metric" id="txCount">0</div><div class="sub" id="expenseFrequency">Movimientos registrados</div></div>
   <div class="card"><div class="metric-label">Gasto más alto</div><div class="metric" id="largest">$0</div><div class="sub" id="largestName">Sin movimientos</div></div>
   <div class="card"><div class="metric-label">Tasa de ahorro</div><div class="metric" id="savingRate">0%</div><div class="sub">Ahorro / ingresos</div></div>
  </div>
- <div class="card section"><div class="section-head"><h2>Distribución de gastos por categoría <button class="info-btn" title="Porcentaje y cantidad de tus gastos por categoría.">i</button></h2><select id="piePeriod" style="max-width:145px"><option value="week">Esta semana</option><option value="month" selected>Este mes</option><option value="year">Este año</option></select></div><div class="pie-layout"><div class="pie" id="categoryPie"></div><div class="pie-legend" id="pieLegend"></div></div></div>
+ <div class="card section"><div class="section-head"><h2>Distribución de gastos por categoría</h2><select id="piePeriod" style="max-width:145px"><option value="week">Esta semana</option><option value="month" selected>Este mes</option><option value="year">Este año</option></select></div><div class="pie-layout"><div class="pie" id="categoryPie"></div><div class="pie-legend" id="pieLegend"></div></div></div>
  <div class="two section">
   <div class="card"><h2 style="font-size:17px">¿En qué se concentra tu gasto?</h2><div id="analysisBars" class="bars"></div><div class="small" id="categoryNarrative" style="margin-top:14px;line-height:1.7"></div></div>
   <div class="card"><h2 style="font-size:17px">Lectura de tus finanzas</h2><div id="insights" class="small" style="line-height:1.8;margin-top:12px"></div></div>
@@ -389,7 +452,7 @@ body.drawer-open .side{transform:translateX(0)!important}
 
 <section class="view" id="settings"><div class="card"><h2 style="font-size:17px">Ajustes y apariencia</h2><div class="settings-list">
  <div class="setting"><div><b>Apariencia</b><div class="small" id="themeDescription">Estás usando el tema claro.</div></div><button class="btn" id="themeToggle" type="button">Activar modo oscuro</button></div>
- <div class="setting"><div><b>Fondo personalizado</b><div class="small">Elige una imagen de tu galería y ajusta su transparencia.</div><input type="file" id="backgroundFile" accept="image/*" hidden><div class="filterline"><button class="btn" id="chooseBackground">Elegir imagen</button><button class="btn" id="removeBackground">Quitar fondo</button><label>Opacidad <input type="range" id="backgroundOpacity" min="5" max="45" value="18" style="width:110px"></label></div></div></div>
+ <div class="setting"><div><b>Fondo personalizado</b><div class="small">Elige una imagen de tu galería y ajusta su transparencia.</div><input type="file" id="backgroundFile" accept="image/*" hidden><div class="filterline"><button class="btn" id="chooseBackground">Elegir imagen</button><button class="btn" id="removeBackground">Quitar fondo</button><label>Opacidad <input type="range" id="backgroundOpacity" min="0" max="100" value="18" style="width:150px"></label></div></div></div>
  <div class="setting"><div><b>Exportar movimientos CSV</b><div class="small">Para abrirlos en Excel o Google Sheets.</div></div><button class="btn" id="csvBtn">Exportar CSV</button></div>
 
  <div class="setting"><div><b>Descargar respaldo completo</b><div class="small">Incluye movimientos, presupuestos, metas, servicios y pagos pendientes.</div></div><button class="btn" id="jsonBtn">Descargar JSON</button></div>
@@ -482,8 +545,23 @@ function renderPending(){
 }
 function show(view){activeView=view;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("pageTitle").textContent={home:"Resumen general",income:"Ingresos",expenses:"Gastos",budgets:"Presupuestos",analysis:"Hábitos financieros",goals:"Metas de ahorro",services:"Servicios",pending:"Gastos pendientes",settings:"Ajustes y datos"}[view];$("addBtn").textContent=view==="income"?"＋ Añadir ingreso":view==="expenses"?"＋ Añadir gasto":"＋ Nuevo movimiento";$ ("addBtn").style.display=["goals","services","pending","settings"].includes(view)?"none":"inline-block"}
 function fillCategories(){const type=$("type").value;$("category").innerHTML=CATS[type].map(x=>`<option>${esc(x)}</option>`).join("");$("budgetCategory").innerHTML=CATS.expense.map(x=>`<option>${esc(x)}</option>`).join("")}
-function openTx(t,forcedType){editing=t?.id||null;const type=forcedType||t?.type||"expense";$("modalTitle").textContent=t?"Editar movimiento":type==="income"?"Nuevo ingreso":type==="expense"?"Nuevo gasto":"Nuevo movimiento";$("type").value=type;fillCategories();if(t)$("category").value=t.category;$("amount").value=t?.amount??"";$("date").value=t?.date||today();$("description").value=t?.description||"";$("txModal").classList.add("open")}
-function closeTx(){$("txModal").classList.remove("open");editing=null}
+function openTx(t,forcedType){
+ editing=t?.id||null;
+ const type=forcedType||t?.type||"expense";
+ $("modalTitle").textContent=t?"Editar movimiento":type==="income"?"Nuevo ingreso":type==="expense"?"Nuevo gasto":"Nuevo movimiento";
+ $("type").value=type;
+ const typeField=$("type").closest(".field");
+ const lockType=!!forcedType;
+ if(typeField) typeField.hidden=lockType;
+ $("type").disabled=lockType;
+ fillCategories();
+ if(t)$("category").value=t.category;
+ $("amount").value=t?.amount??"";
+ $("date").value=t?.date||today();
+ $("description").value=t?.description||"";
+ $("txModal").classList.add("open");
+}
+function closeTx(){$("txModal").classList.remove("open");editing=null;$("type").disabled=false;const typeField=$("type").closest(".field");if(typeField)typeField.hidden=false}
 function download(name,content,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function backup(){download("mi-finanzas-respaldo.json",JSON.stringify(data,null,2),"application/json")}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>show(b.dataset.goto));
@@ -551,7 +629,7 @@ document.querySelectorAll(".nav button[data-view]").forEach(button=>{
 document.querySelectorAll("[data-goto]").forEach(b=>{const old=b.onclick;b.onclick=()=>{old?.();drawerClose()}});
 $("addBtn").style.display="none";
 const originalShow=show;
-window.show=function(view){originalShow(view);$("addBtn").style.display=["income","expenses"].includes(view)?"inline-block":"none";drawerClose()};
+window.show=function(view){originalShow(view);$("addBtn").style.display="none";drawerClose()};
 $("menuToggle").setAttribute("aria-label","Abrir menú");
 
 const periodNames={week:"Esta semana",month:"Este mes",last7:"Últimos 7 días",last30:"Últimos 30 días",custom:"Personalizado",all:"Todo el historial"};
@@ -666,5 +744,114 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+/* v7.9: section information anchored to the clicked header button */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const descriptions={
+  home:"Resumen de tus ingresos, gastos, balance y ahorro del periodo. Pulsa el consejo financiero para ver otra recomendación.",
+  income:"Aquí puedes registrar y consultar tus entradas de dinero, revisar importes y comparar tus ingresos dentro del periodo seleccionado.",
+  expenses:"Aquí puedes registrar y consultar tus gastos, clasificarlos por categoría y revisar cómo se distribuye tu dinero.",
+  budgets:"Los presupuestos se calculan por mes calendario, independientemente del filtro temporal superior. Puedes crear, editar o eliminar límites por categoría.",
+  goals:"Las metas son objetivos de seguimiento. Puedes modificar manualmente el acumulado sin generar un movimiento de ingreso o gasto. Así puedes registrar ahorros que ya tenías antes de empezar a usar la aplicación. El ahorro libre es un saldo independiente para dinero apartado sin destino específico.",
+  services:"Registra suscripciones y servicios periódicos. La fecha indica la próxima renovación. Al pulsar Renovar y registrar pago se crea un gasto real en tus movimientos y avanza la fecha de renovación.",
+  pending:"Aquí puedes anotar pagos que todavía no has realizado. No afectan tus gastos ni tu balance hasta que los marques como pagados.",
+  analysis:"Este apartado interpreta tus registros para detectar patrones. Sus conclusiones dependen de que registres tus gastos con constancia; no supone que una compra sea innecesaria solo por ser pequeña o frecuente.",
+  settings:"Esta sección permite cambiar la apariencia, personalizar el fondo y exportar tus movimientos o un respaldo completo. Los datos se guardan localmente en este navegador."
+ };
+ const overlay=$("sectionInfoOverlay"), infoBtn=$("sectionInfoBtn");
+ if(overlay && infoBtn){
+   // Remove the popover from the header's layout/stacking context.
+   if(overlay.parentElement!==document.body) document.body.appendChild(overlay);
+   overlay.style.setProperty("position","fixed","important");
+   overlay.style.setProperty("inset","auto","important");
+   overlay.style.setProperty("display","none","important");
+   overlay.style.setProperty("height","auto","important");
+   overlay.style.setProperty("padding","0","important");
+   overlay.style.setProperty("background","transparent","important");
+   overlay.style.setProperty("pointer-events","none","important");
+   overlay.style.setProperty("z-index","12000","important");
+   const dialog=overlay.querySelector(".info-dialog");
+   if(dialog){
+     dialog.style.setProperty("width","min(340px, calc(100vw - 28px))","important");
+     dialog.style.setProperty("max-height","min(58vh, 420px)","important");
+     dialog.style.setProperty("overflow","auto","important");
+     dialog.style.setProperty("pointer-events","auto","important");
+   }
+   function updateInfo(){
+     const id=window.activeView||document.querySelector(".view.active")?.id||"home";
+     const titles={home:"Resumen general",income:"Ingresos",expenses:"Gastos",budgets:"Presupuestos",goals:"Metas de ahorro",services:"Servicios",pending:"Gastos pendientes",analysis:"Hábitos financieros",settings:"Ajustes y datos"};
+     $("sectionInfoTitle").textContent=titles[id]||"Información";
+     $("sectionInfoText").textContent=descriptions[id]||"Información sobre esta sección.";
+   }
+   function positionInfo(){
+     const r=infoBtn.getBoundingClientRect();
+     const width=Math.min(340,window.innerWidth-28);
+     const left=Math.max(14,Math.min(window.innerWidth-width-14,r.right-width));
+     const top=Math.min(window.innerHeight-80,r.bottom+8);
+     overlay.style.setProperty("left",left+"px","important");
+     overlay.style.setProperty("top",top+"px","important");
+     overlay.style.setProperty("right","auto","important");
+     overlay.style.setProperty("bottom","auto","important");
+   }
+   function closeInfo(){
+     overlay.hidden=true;
+     overlay.style.setProperty("display","none","important");
+     infoBtn.setAttribute("aria-expanded","false");
+   }
+   function openInfo(){
+     updateInfo();
+     overlay.hidden=false;
+     positionInfo();
+     overlay.style.setProperty("display","block","important");
+     infoBtn.setAttribute("aria-expanded","true");
+   }
+   infoBtn.onclick=(e)=>{e.preventDefault();e.stopPropagation();if(infoBtn.getAttribute("aria-expanded")==="true")closeInfo();else openInfo();};
+   $("sectionInfoClose")?.addEventListener("click",closeInfo);
+   document.addEventListener("click",e=>{
+     if(overlay.hidden)return;
+     if(overlay.contains(e.target)||infoBtn.contains(e.target))return;
+     closeInfo();
+   });
+   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInfo();});
+   window.addEventListener("resize",()=>{if(!overlay.hidden)positionInfo();});
+   window.addEventListener("scroll",()=>{if(!overlay.hidden)positionInfo();},true);
+ }
+ const tip=$("dailyAdvice");
+ if(tip){
+  const spans=tip.querySelector("span");
+  const initial=spans?spans.textContent:"";
+  const advice=[initial,
+   "Un presupuesto útil refleja tus prioridades reales, no un ideal imposible de mantener.",
+   "Antes de contratar una suscripción, calcula su costo anual y pregúntate cuánto la utilizas.",
+   "El ahorro libre puede servir como colchón mientras decides qué objetivo financiar.",
+   "Separar necesidades, deseos y gastos ocasionales ayuda a interpretar mejor tu presupuesto.",
+   "Un gasto pequeño repetido puede acumularse; revisa el total mensual antes de juzgarlo.",
+   "Compara precios considerando cantidad, calidad y vida útil, no solo el costo inicial.",
+   "Un fondo de emergencia debe ser accesible y estar separado del dinero para gastos cotidianos.",
+   "Registrar los gastos justo después de realizarlos reduce olvidos y mejora tus estadísticas.",
+   "Si tus ingresos varían, construye tu presupuesto con una estimación prudente.",
+   "El costo de oportunidad es el beneficio al que renuncias al elegir una alternativa.",
+   "Una compra planificada puede ser más conveniente que una compra impulsiva en oferta.",
+   "Revisa periódicamente los servicios recurrentes: quizá algunos ya no te aportan valor.",
+   "El balance mensual ayuda a ver tendencias, pero también conviene revisar gastos extraordinarios.",
+   "Ahorrar una cantidad sostenible de forma constante suele ser mejor que fijar una meta irreal.",
+   "La inflación reduce el poder adquisitivo: la misma cantidad de dinero puede comprar menos con el tiempo.",
+   "Una tasa de ahorro se interpreta mejor junto con tus obligaciones y necesidades básicas.",
+   "No confundas saldo disponible con dinero libre: considera primero pagos y compromisos próximos.",
+   "Una categoría bien elegida hace que tus comparaciones financieras sean más útiles."
+  ].filter(Boolean);
+  let last=-1;
+  function nextAdvice(){
+    if(!spans||!advice.length)return;
+    let n=Math.floor(Math.random()*advice.length);
+    if(advice.length>1&&n===last)n=(n+1)%advice.length;
+    last=n;spans.textContent=advice[n];
+  }
+  tip.style.cursor="pointer";tip.setAttribute("role","button");tip.setAttribute("tabindex","0");tip.setAttribute("title","Pulsa para ver otro consejo");
+  tip.addEventListener("click",nextAdvice);
+  tip.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nextAdvice();}});
+ }
+})();
 </script>
 </body></html>
