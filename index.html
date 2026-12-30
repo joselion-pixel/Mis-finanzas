@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#142235"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mi Finanzas"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<title>Mi Finanzas — Administrador personal</title>
+<title>Mi Finanzas — Administrador personal (v8.5)</title>
 <style>
 :root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#718096;--line:#e6ebf0;--accent:#2563eb;--green:#16845b;--red:#c24141;--shadow:0 8px 28px rgba(22,34,51,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
@@ -556,16 +556,296 @@ body.dark[data-palette] .btn.primary{color:white!important}
 .shopping-footer{justify-content:space-between;align-items:center}
 @media(max-width:520px){.visual-picker{width:48%;min-width:145px}.dialog{padding:19px!important}.budget-manage-row{grid-template-columns:1fr}.budget-manage-actions{justify-content:flex-start}.shopping-list-toolbar,.shopping-add-row{align-items:stretch}.shopping-add-row button{width:100%}}
 
+
+/* v8.1.3 — compact movement cards on mobile */
+@media(max-width:650px){
+ .table-wrap{overflow:visible!important}
+ .table-wrap table.movement-table{display:block!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important}
+ .table-wrap table.movement-table thead{display:none!important}
+ .table-wrap table.movement-table tbody{display:grid!important;gap:8px!important}
+ .table-wrap table.movement-table tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"date amount" "description description" "category type" "actions actions";align-items:center!important;gap:3px 10px!important;padding:10px 12px!important;background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))!important;border-radius:17px!important;box-shadow:0 2px 8px rgba(20,35,53,.045)!important}
+ .table-wrap table.movement-table td{display:flex!important;min-width:0!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;padding:0!important;border:0!important;text-align:left!important;overflow-wrap:anywhere!important;font-size:11px!important;line-height:1.25!important}
+ .table-wrap table.movement-table td:before{content:none!important;display:none!important}
+ .table-wrap table.movement-table td:nth-child(1){grid-area:date!important;color:var(--muted)!important;font-size:10px!important;font-weight:650!important}
+ .table-wrap table.movement-table td:nth-child(2){grid-area:description!important;display:block!important;padding:1px 0 2px!important;color:var(--ink)!important;font-size:13px!important;line-height:1.3!important;font-weight:750!important}
+ .table-wrap table.movement-table td:nth-child(2) b{font-weight:750!important}
+ .table-wrap table.movement-table td:nth-child(3){grid-area:category!important;min-width:0!important}
+ .table-wrap table.movement-table td:nth-child(3) .pill{display:inline-block!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:3px 8px!important;border-radius:999px!important;font-size:9.5px!important;background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;color:var(--accent)!important}
+ .table-wrap table.movement-table td:nth-child(4){grid-area:type!important;justify-self:end!important;justify-content:flex-end!important;color:var(--muted)!important;font-size:10px!important;font-weight:650!important;white-space:nowrap!important}
+ .table-wrap table.movement-table td:nth-child(5){grid-area:amount!important;justify-self:end!important;justify-content:flex-end!important;font-size:13px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+ .table-wrap table.movement-table td:nth-child(6){grid-area:actions!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:5px!important;padding-top:5px!important;margin-top:2px!important;border-top:1px solid var(--line)!important}
+ .table-wrap table.movement-table td:nth-child(6) .btn{min-height:27px!important;height:27px!important;padding:3px 9px!important;border-radius:9px!important;font-size:10px!important;line-height:1!important}
+ .table-wrap table.movement-table td:nth-child(6) .btn.danger{width:29px!important;min-width:29px!important;padding:0!important;font-size:14px!important}
+}
+.brand-logo{object-fit:contain!important;background:#fff!important;padding:4px!important;border-radius:13px!important}
+
+
+/* v8.1.4 — clearer budget grouping, movement cards and search controls */
+.setting:has(#palettePicker){align-items:flex-start;flex-wrap:wrap}
+.setting:has(#palettePicker) #palettePicker{width:min(260px,100%);max-width:100%;min-width:0;flex:0 1 260px;margin-left:auto}
+#palettePicker .visual-picker-trigger{width:100%;min-width:0;max-width:100%;gap:8px;overflow:hidden}
+#palettePicker #paletteCurrentName{display:block;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.2}
+#palettePicker .palette-swatches{gap:3px;flex:0 0 auto}
+#palettePicker .palette-swatches i{width:10px;height:24px;flex:0 0 10px}
+.search-field{position:relative;display:flex;align-items:center;min-width:0;flex:1 1 190px}
+.search-field svg{position:absolute;left:13px;width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;z-index:1}
+.search-field input{width:100%;max-width:none!important;min-width:0;padding-left:41px!important;background:var(--panel);border:1px solid var(--line);border-radius:15px!important;color:var(--ink)}
+.search-field input::-webkit-search-cancel-button{cursor:pointer}
+.income-detail-head{align-items:center}
+.income-detail-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 1 470px;min-width:0}
+.income-detail-tools .search-field{flex:1 1 200px}
+.expenses-detail-head{display:grid;grid-template-columns:1fr;gap:13px;margin-bottom:16px}
+.expenses-detail-head>h2{text-align:center;font-size:19px;margin:0}
+.expense-search-field{width:100%;flex:0 0 auto}
+.expenses-detail-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.expenses-detail-controls select{width:100%;min-width:0;min-height:46px;background-color:var(--panel)}
+.expenses-detail-controls .btn{min-height:46px;white-space:nowrap}
+/* Group budgets by time horizon; within each group user-defined ordering remains intact. */
+.budget-period-group{margin-top:18px}
+.budget-period-group:first-child{margin-top:4px}
+.budget-period-heading{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.015em}
+.budget-period-heading:after{content:"";height:1px;flex:1;background:color-mix(in srgb,var(--accent) 24%,var(--line))}
+.budget-manage-meta{font-size:12px!important;margin-top:5px!important;color:var(--muted)}
+@media(max-width:700px){
+ .income-detail-head{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+ .income-detail-tools{width:100%;max-width:none;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .income-detail-tools .search-field{min-width:0}
+ .income-detail-tools .btn{padding:10px 11px;white-space:nowrap;font-size:12px}
+ .expenses-detail-head{gap:12px}
+ .expenses-detail-controls{grid-template-columns:minmax(0,1fr) auto}
+ .expenses-detail-controls .btn{padding:10px 11px;font-size:12px}
+ .budget-period-heading{margin-top:5px}
+}
+@media(max-width:380px){
+ .income-detail-tools{grid-template-columns:1fr}
+ .income-detail-tools .btn{justify-self:end}
+ .expenses-detail-controls{grid-template-columns:1fr}
+ .expenses-detail-controls .btn{justify-self:end}
+}
+@media(max-width:650px){
+ .table-wrap table.movement-table{display:block!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important}
+ .table-wrap table.movement-table thead{display:none!important}
+ .table-wrap table.movement-table tbody{display:grid!important;gap:9px!important}
+ .table-wrap table.movement-table tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(112px,auto)!important;grid-template-areas:"date type" "description amount" "category actions"!important;align-items:center!important;gap:9px 12px!important;padding:13px 15px!important;background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--accent) 19%,var(--line))!important;border-radius:19px!important;box-shadow:0 3px 12px rgba(20,35,53,.045)!important}
+ .table-wrap table.movement-table td{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-width:0!important;padding:0!important;border:0!important;text-align:left!important;overflow-wrap:anywhere!important;font-size:12px!important;line-height:1.3!important}
+ .table-wrap table.movement-table td:before{display:block!important;content:"";margin:0 0 3px!important;color:var(--muted)!important;font-size:9px!important;line-height:1.1!important;font-weight:800!important;letter-spacing:.07em!important;text-transform:uppercase!important}
+ .table-wrap table.movement-table td:nth-child(1){grid-area:date!important;color:var(--ink)!important;font-size:12px!important;font-weight:650!important}
+ .table-wrap table.movement-table td:nth-child(1):before{content:"Fecha"!important}
+ .table-wrap table.movement-table td:nth-child(2){grid-area:description!important;display:flex!important;align-items:flex-start!important;font-size:13px!important;font-weight:750!important;line-height:1.35!important;color:var(--ink)!important}
+ .table-wrap table.movement-table td:nth-child(2):before{content:"Descripción"!important}
+ .table-wrap table.movement-table td:nth-child(2) b{font-weight:750!important}
+ .table-wrap table.movement-table td:nth-child(3){grid-area:category!important;min-width:0!important}
+ .table-wrap table.movement-table td:nth-child(3):before{content:"Categoría"!important}
+ .table-wrap table.movement-table td:nth-child(3) .pill{display:inline-block!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:4px 10px!important;border-radius:999px!important;font-size:10.5px!important;background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;color:var(--accent)!important}
+ .table-wrap table.movement-table td:nth-child(4){grid-area:type!important;justify-self:end!important;align-items:flex-end!important;text-align:right!important;color:var(--ink)!important;font-size:12px!important;font-weight:650!important;white-space:nowrap!important}
+ .table-wrap table.movement-table td:nth-child(4):before{content:"Tipo"!important}
+ .table-wrap table.movement-table td:nth-child(5){grid-area:amount!important;justify-self:end!important;align-items:flex-end!important;text-align:right!important;font-size:14px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;color:var(--ink)!important}
+ .table-wrap table.movement-table td:nth-child(5):before{content:"Importe"!important}
+ .table-wrap table.movement-table td:nth-child(6){grid-area:actions!important;display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;padding:0!important;margin:0!important;border:0!important}
+ .table-wrap table.movement-table td:nth-child(6):before{content:none!important;display:none!important}
+ .table-wrap table.movement-table td:nth-child(6) .btn{min-height:32px!important;height:32px!important;padding:5px 11px!important;border-radius:10px!important;font-size:11px!important;line-height:1!important}
+ .table-wrap table.movement-table td:nth-child(6) .btn.danger{width:32px!important;min-width:32px!important;padding:0!important;font-size:15px!important}
+}
+
+
+
+
+/* v8.1.5 — stable personalized background on Android: a dedicated compositor layer */
+.bg-custom::before{display:none!important;content:none!important}
+#customBackgroundLayer{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;height:100lvh!important;min-height:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;contain:strict!important;transform:translate3d(0,0,0)!important;will-change:transform!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:var(--custom-bg-opacity,.18);transition:none!important}
+#customBackgroundLayer[hidden]{display:none!important}
+#customBackgroundImage{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center center!important;transform:translateZ(0)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;user-select:none!important}
+.app{position:relative!important;z-index:1!important}
+
+/* Shared detail-header composition: centered title, full-width search, compact action row. */
+.detail-panel-head{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:16px!important;align-items:stretch!important}
+.detail-panel-head>h2{text-align:center!important;font-size:19px!important;margin:0!important}
+.detail-panel-head .search-field{width:100%!important;min-width:0!important;flex:1 1 auto!important}
+.income-detail-tools{display:contents!important}
+.income-detail-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important}
+.income-detail-controls .small{font-size:11px!important}
+.income-detail-controls .btn{min-height:44px!important;white-space:nowrap!important}
+.expenses-detail-head{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.detail-list-head{display:grid!important;grid-template-columns:1fr!important;justify-content:stretch!important;gap:6px!important;text-align:center!important;margin-bottom:14px!important}
+.detail-list-head h2{justify-self:center!important;text-align:center!important;margin:0!important}
+.detail-list-head .small{justify-self:center!important;text-align:center!important}
+.detail-list-head-action .btn{justify-self:end!important;margin-top:4px!important}
+
+/* Settings on phones: stacked rows and full-width selectors, with no clipped palette labels. */
+#settings .settings-list{gap:0!important}
+@media(max-width:700px){
+ #settings .settings-list .setting{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:10px!important;padding:17px 0!important}
+ #settings .settings-list .setting>div{width:100%!important;min-width:0!important}
+ #settings .settings-list .setting>.btn{width:100%!important;max-width:none!important;justify-self:stretch!important}
+ #settings .settings-list .filterline{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+ #settings .settings-list .filterline .btn{width:100%!important;min-width:0!important;padding:10px 8px!important;font-size:12px!important}
+ #settings .opacity-control{display:grid!important;grid-template-columns:auto minmax(0,1fr) 46px!important;gap:10px!important;max-width:none!important;width:100%!important}
+ #settings .opacity-control label{font-size:12px!important}
+ #settings .opacity-control input{min-width:0!important;width:100%!important}
+ #settings .visual-picker{width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 auto!important;margin:0!important}
+ #settings .visual-picker-trigger{width:100%!important;min-width:0!important;max-width:none!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:10px!important;padding:11px 13px!important;min-height:54px!important}
+ #settings #paletteCurrentName{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.2!important;font-size:14px!important}
+ #settings .palette-swatches{gap:4px!important}
+ #settings .palette-swatches i{width:13px!important;height:28px!important;flex:0 0 13px!important;border-radius:5px!important}
+ #settings .visual-picker-menu{position:relative!important;top:auto!important;right:auto!important;width:100%!important;max-width:none!important;max-height:270px!important;margin-top:8px!important;border-radius:16px!important}
+ #settings .visual-picker-option{min-height:48px!important;padding:11px 10px!important}
+ #settings .font-picker-menu{width:100%!important}
+}
+
+/* Matching the visual picker family for the planning horizon dropdown. */
+.plan-horizon-picker{width:100%!important;min-width:0!important;max-width:none!important}
+.plan-horizon-picker .visual-picker-trigger{width:100%!important;min-height:46px!important}
+.plan-horizon-picker .visual-picker-menu{width:100%!important}
+@media(max-width:700px){.plan-horizon-picker .visual-picker-menu{position:relative!important;top:auto!important;right:auto!important;width:100%!important;max-height:220px!important;margin-top:7px!important}}
+
+/* Shopping lists: persistent create action first; every saved list is a card below it. */
+.shopping-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:10px!important}
+.shopping-panel-head h2{font-size:18px!important;margin:0!important}
+.shopping-create-list{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:10px!important;padding:14px!important;margin:12px 0 16px!important;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))!important;border-radius:18px!important;background:color-mix(in srgb,var(--accent) 5%,var(--panel))!important}
+.shopping-create-list[hidden]{display:none!important}
+.shopping-create-list .field{min-width:0!important}
+.shopping-create-list input{width:100%!important}
+.shopping-lists-container{display:grid!important;gap:13px!important;margin-top:14px!important}
+.shopping-lists-container[hidden]{display:none!important}
+.shopping-list-card{min-width:0!important;padding:15px!important;border:1px solid var(--line)!important;border-radius:19px!important;background:var(--panel)!important;box-shadow:0 3px 12px rgba(20,35,53,.045)!important}
+.shopping-list-card-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:10px!important}
+.shopping-list-card-head h3{font-size:16px!important;line-height:1.3!important;margin:0!important;overflow-wrap:anywhere!important}
+.shopping-delete-list{font-size:11px!important;padding:7px 10px!important;white-space:nowrap!important}
+.shopping-list-card .shopping-add-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;margin:10px 0!important}
+.shopping-list-card .shopping-add-row input{min-width:0!important;width:100%!important}
+.shopping-list-card .shopping-add-row .btn{min-height:44px!important;white-space:nowrap!important}
+.shopping-list-card .shopping-items{margin:11px 0!important}
+.shopping-empty-hint{padding:14px 5px!important;text-align:center!important;color:var(--muted)!important;font-size:12px!important}
+.shopping-list-card .shopping-footer{margin:9px 0 0!important;padding-top:10px!important;border-top:1px solid var(--line)!important;align-items:center!important}
+.shopping-list-card .shopping-footer .btn{font-size:11px!important;padding:7px 10px!important}
+.shopping-list-card .shopping-footer .btn:disabled{opacity:.45!important;cursor:not-allowed!important}
+@media(max-width:520px){
+ .shopping-panel-head{align-items:center!important}
+ .shopping-panel-head h2{font-size:16px!important}
+ .shopping-panel-head .btn{font-size:12px!important;padding:10px 12px!important;white-space:nowrap!important}
+ .shopping-create-list{grid-template-columns:minmax(0,1fr)!important}
+ .shopping-create-list .btn{width:100%!important}
+ .shopping-list-card{padding:13px!important}
+ .shopping-list-card .shopping-add-row{grid-template-columns:minmax(0,1fr)!important}
+ .shopping-list-card .shopping-add-row .btn{width:100%!important}
+ .shopping-list-card-head{align-items:flex-start!important}
+ .shopping-delete-list{font-size:10px!important;padding:7px 8px!important}
+ .shopping-list-card .shopping-footer{align-items:flex-start!important;flex-direction:column!important}
+}
+
+
+
+/* v8.5 — clearer form actions, tighter period control and balanced free savings */
+.form-card .section-head{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ justify-items:center!important;align-items:center!important;gap:13px!important;
+ text-align:center!important;margin-bottom:16px!important
+}
+.form-card .section-head h2{justify-self:center!important;text-align:center!important;margin:0!important}
+.form-card .form-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:min(100%,310px)!important;min-width:220px!important;min-height:54px!important;height:auto!important;
+ padding:13px 22px!important;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line))!important;
+ background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;color:var(--accent)!important;
+ font-size:15px!important;font-weight:750!important;letter-spacing:-.15px!important;
+ box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 10%,transparent)!important
+}
+.form-card .form-toggle:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;transform:translateY(-1px)}
+.form-card .form-toggle[aria-expanded="true"]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.form-card form[hidden]{display:none!important}
+.form-card .dialog-actions{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:10px!important}
+.form-card .dialog-actions .form-collapse{margin:0!important}
+
+/* A single compact period control shared by period-based sections. */
+#periodBar{
+ display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;
+ align-items:center!important;justify-content:initial!important;gap:5px 10px!important;
+ min-height:0!important;padding:8px 12px!important;margin:0 0 12px!important;
+ box-shadow:none!important;border-radius:16px!important
+}
+#periodBar #customDates:empty{display:none!important}
+#periodBar .period-label{font-size:11px!important;line-height:1.2!important}
+#periodBar .period-open{min-height:36px!important;padding:7px 11px!important;font-size:12px!important;line-height:1.2!important}
+#periodBar .period-open strong{font-size:12px!important}
+#periodBar .range-label{min-width:0!important;width:auto!important;flex:initial!important;margin:0!important;
+ justify-self:end!important;text-align:right!important;font-size:11px!important;line-height:1.25!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:520px){
+ #periodBar{grid-template-columns:auto auto minmax(0,1fr)!important;gap:5px 8px!important;padding:8px 10px!important;margin-bottom:10px!important}
+ #periodBar .range-label{width:auto!important;flex:initial!important;margin:0!important;justify-self:end!important;font-size:10px!important}
+}
+@media(max-width:370px){
+ #periodBar{grid-template-columns:auto auto!important;justify-content:start!important}
+ #periodBar .range-label{grid-column:1/-1!important;justify-self:start!important;text-align:left!important}
+}
+
+/* Free savings: balance as a clear summary, amount and actions grouped separately. */
+.saving-free{
+ display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;
+ gap:18px!important;align-items:stretch!important;padding:2px 0!important
+}
+.saving-free-summary{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+ min-width:0!important;padding:16px 18px!important;border-radius:17px!important;
+ background:color-mix(in srgb,var(--accent) 8%,var(--panel))!important;
+ border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))!important
+}
+.saving-free-summary .metric{font-size:clamp(23px,3vw,31px)!important;line-height:1.15!important;margin:7px 0 3px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.saving-free-summary .metric-label{font-size:10px!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.saving-free-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-content:center!important;min-width:0!important}
+.free-saving-amount{display:grid!important;gap:6px!important;min-width:0!important;color:var(--muted)!important;font-size:11px!important}
+.free-saving-amount input{width:100%!important;max-width:none!important;min-width:0!important;min-height:46px!important}
+.free-saving-buttons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+.free-saving-buttons .btn{min-height:43px!important;white-space:nowrap!important}
+@media(max-width:600px){
+ .form-card .form-toggle{width:100%!important;min-width:0!important;max-width:340px!important;min-height:52px!important}
+ .saving-free{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ .saving-free-summary{padding:14px 16px!important}
+ .saving-free-summary .metric{font-size:25px!important}
+ .saving-free-actions{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .free-saving-buttons{grid-template-columns:1fr 1fr!important}
+}
+
+
+/* v8.5: respect hidden on the global period bar; it must never appear in Settings. */
+#periodBar[hidden]{display:none!important}
+#settings .settings-list{margin-top:0!important}
+#settings .settings-list>.setting:first-child{padding-top:4px!important}
+
+
+body[data-font="courier"]{font-family:"Courier New",Courier,monospace!important;letter-spacing:0!important}
+body[data-font="palatino"]{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif!important;letter-spacing:0!important}
+body[data-font="impact"]{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif!important;letter-spacing:.005em!important}
+
+/* Mi Finanzas v8.5 — acciones, planificación y accesibilidad del logotipo */
+.brand-logo{display:block!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+.brand-logo:not([src]){visibility:hidden}
+.income-detail-controls{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+.income-detail-controls .small{text-align:center!important}
+.income-detail-controls .btn.income-add-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:min(100%,310px)!important;min-height:54px!important;padding:13px 22px!important;border-radius:16px!important;font-size:15px!important;font-weight:750!important;box-sizing:border-box!important;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 12%,transparent)!important}
+.income-add-toggle:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.planning-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:24px 26px;margin-bottom:16px;border-radius:22px;color:#f7fbff;background:linear-gradient(125deg,color-mix(in srgb,var(--sidebar) 94%,#081a37),color-mix(in srgb,var(--accent) 62%,var(--sidebar)));box-shadow:0 10px 28px rgba(12,30,58,.12);overflow:hidden;position:relative}
+.planning-hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:30px;top:-155px;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.planning-hero-copy{position:relative;z-index:1;max-width:760px}.planning-hero .metric-label{color:rgba(241,247,255,.76);letter-spacing:1.8px}.planning-hero h2{font-size:clamp(22px,3vw,30px);line-height:1.12;letter-spacing:-.7px;margin:7px 0 8px;color:#fff}.planning-hero p{font-size:13px;line-height:1.65;color:rgba(244,248,255,.82);margin:0;max-width:670px}
+.planning-hero-mark{position:relative;z-index:1;width:74px;height:74px;flex:0 0 74px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:22px;display:grid;place-items:center;backdrop-filter:blur(8px)}.planning-hero-mark svg{width:42px;height:42px;fill:none;stroke:#d9eaff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.planning-workspace{padding:22px!important;border-radius:20px!important}.planning-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}.planning-section-title{display:flex;align-items:center;gap:12px;min-width:0}.planning-step{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent);font-size:12px;font-weight:800}.planning-section-title h2{font-size:17px;margin:0 0 3px;letter-spacing:-.25px}.planning-section-title p{font-size:11px;color:var(--muted);margin:0}.planning-workspace .mode-switch{padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:13px;gap:4px}.planning-workspace .mode-switch .btn{padding:9px 13px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:12px}.planning-workspace .mode-switch .btn.active{background:var(--panel);color:var(--accent);box-shadow:0 2px 8px rgba(18,35,58,.09);border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line))}
+.planning-history-note{margin:0 0 15px!important;font-size:11px;line-height:1.55}.planning-inputs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important;margin-top:0!important}.planning-inputs .field{padding:12px;border:1px solid var(--line);background:var(--bg);border-radius:14px;min-width:0}.planning-inputs .field label{font-size:10px;font-weight:700;line-height:1.4;min-height:28px;display:block}.planning-inputs .field input,.planning-inputs .field .visual-picker-trigger{width:100%;min-width:0;min-height:43px;border-radius:10px}.planning-budget-block{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.planning-budget-head-v85{margin:0 0 8px!important}.planning-budget-head-v85>.btn{white-space:nowrap;font-size:11px}.planning-budget-block .plan-categories{gap:0 22px}.planning-budget-block .plan-cat-row{padding:10px 2px}.planning-budget-block .plan-cat-row label{font-size:12px;font-weight:600}.planning-budget-block .plan-cat-row input{border-radius:10px;background:var(--bg);min-height:40px}
+.planning-results-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 10px}.planning-results-head h2{font-size:19px;margin:3px 0 0}.planning-result-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 10px}.plan-result-card{position:relative;min-width:0;overflow:hidden;border-radius:17px!important;padding:17px!important}.plan-result-icon{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent);font-size:16px;font-weight:800;margin-bottom:12px}.plan-result-card .metric-label{font-size:10px;min-height:26px}.plan-result-card .metric{font-size:22px!important;letter-spacing:-.6px}.plan-result-card .sub{font-size:10px}.plan-result-featured{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))!important;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 7%,var(--panel)))!important}.planning-warning{border-radius:14px!important;font-size:11px!important;line-height:1.6}
+@media(max-width:900px){.planning-inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.planning-hero{padding:20px}.planning-hero-mark{width:60px;height:60px;flex-basis:60px}}
+@media(max-width:600px){.planning-hero{align-items:flex-start;padding:19px 17px;border-radius:18px}.planning-hero-mark{width:48px;height:48px;flex-basis:48px;border-radius:15px}.planning-hero-mark svg{width:30px;height:30px}.planning-workspace{padding:15px!important}.planning-section-head{align-items:flex-start;flex-direction:column}.planning-section-head .mode-switch{width:100%;display:grid;grid-template-columns:1fr 1fr}.planning-workspace .mode-switch .btn{font-size:10px;padding:9px 7px}.planning-inputs{grid-template-columns:1fr 1fr!important}.planning-inputs .field{padding:10px}.planning-inputs .field label{min-height:30px;font-size:9px}.planning-budget-head-v85{gap:10px}.planning-budget-head-v85>.btn{align-self:stretch;width:100%}.planning-budget-block .plan-categories{grid-template-columns:1fr!important}.planning-results-head{align-items:flex-start;flex-direction:column}.planning-result-tag{white-space:normal}.plan-result-card{padding:13px!important}.plan-result-card .metric{font-size:19px!important}}
+@media(max-width:390px){.planning-inputs{grid-template-columns:1fr!important}.planning-hero-mark{display:none}}
+
 </style></head>
 <body>
+<div id="customBackgroundLayer" aria-hidden="true" hidden><img id="customBackgroundImage" alt="" decoding="async"></div>
 <div id="mfSplash" role="status" aria-label="Cargando Mi Finanzas">
   <img class="mf-splash-art" src="./assets/splash.webp" alt="Mi Finanzas · Gestión financiera personal">
   <div class="mf-splash-loader" aria-hidden="true"><span></span></div>
 </div>
 <div class="app"><div class="drawer-scrim" id="drawerScrim"></div>
-<aside class="side"><div class="brand"><img src="./icons/logo-mark.png" alt="" class="brand-logo"><span class="brand-name">Mi Finanzas</span></div><nav class="nav" aria-label="Navegación">
+<aside class="side"><div class="brand"><img src="./icons/logo-mark.png" alt="" class="brand-logo" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='./icons/icon-192.png'"><span class="brand-name">Mi Finanzas</span></div><nav class="nav" aria-label="Navegación">
 <button class="active" data-view="home"><svg class="nav-icon c-home" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Resumen</span></button><button data-view="income"><svg class="nav-icon c-income" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 10 10l4 4 6-7"/><path d="M14 7h6v6"/></svg><span>Ingresos</span></button><button data-view="expenses"><svg class="nav-icon c-expenses" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 10 14l4-4 6 7"/><path d="M14 17h6v-6"/></svg><span>Gastos</span></button><button data-view="budgets"><svg class="nav-icon c-budgets" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg><span>Presupuestos</span></button><button data-view="planning"><svg class="nav-icon c-planning" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg><span>Planificación</span></button><button data-view="goals"><svg class="nav-icon c-goals" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Metas de ahorro</span></button><button data-view="services"><svg class="nav-icon c-services" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v3M16 3.5v3M4 10h16M8 14h3m2 0h3"/></svg><span>Servicios</span></button><button data-view="pending"><svg class="nav-icon c-pending" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Pendientes</span></button><button data-view="analysis"><svg class="nav-icon c-analysis" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V11m5 8.5V5m5 14.5v-6m5 6V8"/></svg><span>Hábitos financieros</span></button><button data-view="settings"><svg class="nav-icon c-settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.8 1.8-1.9-1.1-.2-.1a7.7 7.7 0 0 1-1.5.6l-.1.2-.5 2.1h-2.6l-.5-2.1-.1-.2a7.7 7.7 0 0 1-1.5-.6l-.2.1-1.9 1.1-1.8-1.8 1.1-1.9.1-.2a7.7 7.7 0 0 1-.6-1.5l-.2-.1L4.2 13v-2.6l2.1-.5.2-.1a7.7 7.7 0 0 1 .6-1.5L7 8.1 5.9 6.2 7.7 4.4l1.9 1.1.2.1a7.7 7.7 0 0 1 1.5-.6l.1-.2.5-2.1h2.6l.5 2.1.1.2a7.7 7.7 0 0 1 1.5.6l.2-.1 1.9-1.1 1.8 1.8-1.1 1.9-.1.2a7.7 7.7 0 0 1 .6 1.5l.2.1 2.1.5V13l-2.1.5-.2.1a7.7 7.7 0 0 1-.6 1.4Z"/></svg><span>Ajustes y datos</span></button>
-</nav><div class="side-note">Tus finanzas, con claridad.<br>Datos guardados en este navegador.</div><div class="app-version">Mi Finanzas · v8.1.0</div></aside>
+</nav><div class="side-note">Tus finanzas, con claridad.<br>Datos guardados en este navegador.</div><div class="app-version">Mi Finanzas · v8.5</div></aside>
 <main>
 <header class="top"><div class="top-left"><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button><div><div class="eyebrow">PANEL FINANCIERO</div><h1 id="pageTitle">Resumen general</h1></div></div><div class="actions"><button class="btn primary" id="addBtn" style="display:none">＋ Nuevo movimiento</button></div><button class="header-info" id="sectionInfoBtn" type="button" aria-label="Información de esta sección" aria-expanded="false" title="Información">i</button><div class="info-overlay" id="sectionInfoOverlay" hidden><div class="info-dialog" role="dialog" aria-modal="false" aria-labelledby="sectionInfoTitle"><div class="section-head"><h2 id="sectionInfoTitle">Información</h2><button class="close" id="sectionInfoClose" type="button">✕</button></div><p id="sectionInfoText"></p></div></div></header>
 
@@ -579,28 +859,34 @@ body.dark[data-palette] .btn.primary{color:white!important}
  <div class="card"><div class="metric-label">Balance del periodo</div><div class="metric" id="balanceMetric">$0</div><div class="sub">Ingresos menos gastos y ahorro</div></div>
  <div class="card"><div class="metric-label">Ahorro registrado</div><div class="metric" id="savingMetric">$0</div><div class="sub">Aportaciones a metas</div></div></div>
  <div class="two section"><div class="card"><div class="section-head"><h2>Gastos por categoría</h2><span class="small" id="periodName"></span></div><div id="categoryBars" class="bars"></div></div><div class="card"><div class="section-head"><h2>Presupuestos por categoría</h2><button class="btn" data-goto="budgets">Administrar</button></div><div id="budgetSummary"></div></div></div>
- <div class="card section"><div class="section-head"><h2>Movimientos recientes</h2><span class="small">Todos los tipos</span></div><div class="table-wrap" id="recentTable"></div></div>
+ <div class="card section"><div class="section-head detail-list-head"><h2>Movimientos recientes</h2><span class="small">Todos los tipos</span></div><div class="table-wrap" id="recentTable"></div></div>
 
 </section>
 
 <section class="view" id="income">
  <div class="type-tabs"><button class="active" disabled>Ingresos</button></div>
  <div class="grid" style="margin-bottom:14px"><div class="card"><div class="metric-label">Total de ingresos</div><div class="metric positive" id="incomeTotal">$0</div><div class="sub" id="incomeCount">0 registros</div></div><div class="card"><div class="metric-label">Promedio por ingreso</div><div class="metric" id="incomeAverage">$0</div><div class="sub">En el periodo seleccionado</div></div></div>
- <div class="card"><div class="section-head"><h2>Detalle de ingresos</h2><div class="filterline"><input id="incomeSearch"><button class="btn primary" id="addIncome">＋ Añadir ingreso</button></div></div><div class="table-wrap" id="incomeTable"></div></div>
+ <div class="card movement-detail income-detail"><div class="detail-panel-head income-detail-head"><h2>Detalle de ingresos</h2><label class="search-field income-search-field" aria-label="Buscar ingresos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="incomeSearch" type="search" placeholder="Buscar ingreso…" autocomplete="off"></label><div class="income-detail-controls"><span class="small">Consulta y administra tus entradas de dinero.</span><button class="btn primary income-add-toggle" id="addIncome">＋ Añadir ingreso</button></div></div><div class="table-wrap" id="incomeTable"></div></div>
 </section>
 
 <section class="view" id="expenses">
  <div class="expense-tabs" role="tablist" aria-label="Vistas de gastos"><button class="expense-tab active" type="button" data-expenses-mode="all">Todos</button><button class="expense-tab" type="button" data-expenses-mode="recurring">Gastos fijos</button><button class="expense-tab" type="button" data-expenses-mode="micro">Gastos hormiga</button></div>
  <div class="grid" style="margin-bottom:14px"><div class="card"><div class="metric-label">Total gastado</div><div class="metric negative" id="expenseTotal">$0</div><div class="sub" id="expenseCount">0 registros</div></div><div class="card"><div class="metric-label">Promedio por gasto</div><div class="metric" id="expenseAverage">$0</div><div class="sub">En el periodo seleccionado</div></div><div class="card"><div class="metric-label">Gasto diario promedio</div><div class="metric" id="expenseDaily">$0</div><div class="sub">Por día natural del periodo</div></div></div>
- <div class="card"><div class="section-head"><h2>Detalle de gastos</h2><div class="filterline"><input id="expenseSearch"><select id="expenseCategoryFilter"><option value="all">Todas las categorías</option></select><button class="btn primary" id="addExpense">＋ Añadir gasto</button></div></div><div class="table-wrap" id="expenseTable"></div><div id="recurringPanel" class="recurring-panel" hidden></div></div>
+ <div class="card movement-detail expenses-detail"><div class="detail-panel-head expenses-detail-head"><h2>Detalle de gastos</h2><label class="search-field expense-search-field" aria-label="Buscar gastos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="expenseSearch" type="search" placeholder="Buscar gasto…" autocomplete="off"></label><div class="expenses-detail-controls"><div class="visual-picker expense-category-picker" id="expenseCategoryPicker">
+<button type="button" class="visual-picker-trigger" id="expenseCategoryToggle" aria-expanded="false"><span id="expenseCategoryCurrent">Todas las categorías</span><span class="picker-chevron">▾</span></button>
+<div class="visual-picker-menu" id="expenseCategoryMenu" hidden></div>
+</div><select id="expenseCategoryFilter" class="visually-hidden" hidden aria-label="Filtrar por categoría" aria-hidden="true" tabindex="-1"><option value="all">Todas las categorías</option></select><button class="btn primary" id="addExpense">＋ Añadir gasto</button></div></div><div class="table-wrap" id="expenseTable"></div><div id="recurringPanel" class="recurring-panel" hidden></div></div>
 </section>
 
-<section class="view" id="budgets"><div class="card"><div class="section-head"><h2>Presupuestos por categoría</h2><button class="btn primary" id="budgetBtn">Añadir presupuesto</button></div><div id="budgetList"></div><div class="notice">Cada categoría puede tener un único presupuesto activo. El seguimiento utiliza su periodicidad: semanal, mensual o anual.</div></div></section>
+<section class="view" id="budgets"><div class="card"><div class="section-head detail-list-head detail-list-head-action budget-section-head"><h2>Presupuestos por categoría</h2><button class="btn primary form-toggle" id="budgetBtn" type="button">＋ Añadir presupuesto</button></div><div id="budgetList"></div><div class="notice">Cada categoría puede tener un único presupuesto activo. El seguimiento utiliza su periodicidad: semanal, mensual o anual.</div></div></section>
 
-<section class="view" id="goals"><div class="card section"><div class="section-head"><h2>Ahorro libre</h2></div><div class="saving-free"><div><div class="metric" id="freeSavingMetric">$0</div><div class="small">Saldo sin destino asignado</div></div><div class="filterline"><input type="number" id="freeSavingAmount" min="0.01" step="0.01" style="max-width:125px"><button class="btn primary" id="freeSavingAdd">Añadir</button><button class="btn" id="freeSavingWithdraw">Retirar</button></div></div></div>
+<section class="view" id="goals"><div class="card section free-saving-card"><div class="section-head detail-list-head"><h2>Ahorro libre</h2></div><div class="saving-free">
+  <div class="saving-free-summary"><div class="metric-label">Saldo disponible</div><div class="metric" id="freeSavingMetric">$0</div><div class="small">Dinero sin destino asignado</div></div>
+  <div class="saving-free-actions"><label class="free-saving-amount" for="freeSavingAmount">Importe a registrar<input type="number" id="freeSavingAmount" min="0.01" step="0.01" placeholder="$ 0.00" inputmode="decimal"></label><div class="free-saving-buttons"><button class="btn primary" id="freeSavingAdd">Añadir</button><button class="btn" id="freeSavingWithdraw">Retirar</button></div></div>
+ </div></div>
  
  <div class="card section">
-  <div class="section-head"><h2>Nueva meta de ahorro</h2></div>
+  <div class="section-head detail-list-head"><h2>Nueva meta de ahorro</h2></div>
   <form id="goalForm"><div class="formgrid">
    <div class="field"><label for="goalName">Nombre de la meta</label><input id="goalName" required maxlength="80"></div>
    <div class="field"><label for="goalTarget">Cantidad objetivo (MXN)</label><input id="goalTarget" type="number" min="0.01" step="0.01" required></div>
@@ -615,7 +901,7 @@ body.dark[data-palette] .btn.primary{color:white!important}
 
 <section class="view" id="services">
  
- <div class="card section"><div class="section-head"><h2>Añadir servicio</h2></div>
+ <div class="card section"><div class="section-head detail-list-head"><h2>Añadir servicio</h2></div>
   <form id="serviceForm"><div class="formgrid">
    <div class="field"><label for="serviceName">Nombre del servicio</label><input id="serviceName" required maxlength="80"></div>
    <div class="field"><label for="serviceCost">Costo por renovación (MXN)</label><input id="serviceCost" type="number" min="0.01" step="0.01" required></div>
@@ -625,7 +911,7 @@ body.dark[data-palette] .btn.primary{color:white!important}
   </div><div class="dialog-actions"><button class="btn primary" type="submit">＋ Añadir servicio</button></div></form>
  </div>
  <div class="grid section" id="serviceSummary"></div>
- <div class="card section"><div class="section-head"><h2>Servicios registrados</h2><span class="small">Ordenados por próxima renovación</span></div><div class="table-wrap" id="serviceList"></div></div>
+ <div class="card section"><div class="section-head detail-list-head"><h2>Servicios registrados</h2><span class="small">Ordenados por próxima renovación</span></div><div class="table-wrap" id="serviceList"></div></div>
 </section>
 
 <section class="view" id="pending">
@@ -635,7 +921,7 @@ body.dark[data-palette] .btn.primary{color:white!important}
  </div>
  <div id="pendingPaymentsView">
  
- <div class="card section"><div class="section-head"><h2>Añadir gasto pendiente</h2></div>
+ <div class="card section"><div class="section-head detail-list-head"><h2>Añadir gasto pendiente</h2></div>
   <form id="pendingForm"><div class="formgrid">
    <div class="field"><label for="pendingName">Concepto</label><input id="pendingName" required maxlength="100"></div>
    <div class="field"><label for="pendingAmount">Importe (MXN)</label><input id="pendingAmount" type="number" min="0.01" step="0.01" required></div>
@@ -645,15 +931,15 @@ body.dark[data-palette] .btn.primary{color:white!important}
   </div><div class="dialog-actions"><button class="btn primary" type="submit">＋ Guardar pendiente</button></div></form>
  </div>
  <div class="grid section" id="pendingSummary"></div>
- <div class="card section"><div class="section-head"><h2>Pagos pendientes</h2><span class="small">Puedes marcarlos como pagados cuando corresponda</span></div><div class="table-wrap" id="pendingList"></div></div>
+ <div class="card section"><div class="section-head detail-list-head"><h2>Pagos pendientes</h2><span class="small">Puedes marcarlos como pagados cuando corresponda</span></div><div class="table-wrap" id="pendingList"></div></div>
 </div>
  <div id="shoppingListsPanel" class="card section shopping-panel" hidden>
-  <div class="section-head"><div><h2>Listas de compras</h2><div class="small">Organiza lo que necesitas comprar sin registrar importes.</div></div><button type="button" class="btn" id="newShoppingList">＋ Nueva lista</button></div>
-  <div class="shopping-list-toolbar"><div class="field"><label for="shoppingListSelect">Lista actual</label><select id="shoppingListSelect"></select></div><button type="button" class="btn danger" id="deleteShoppingList">Eliminar lista</button></div>
-  <div class="shopping-create-list" id="shoppingCreateList" hidden><input id="shoppingListName" maxlength="50" placeholder="Nombre de la lista"><button type="button" class="btn primary" id="saveShoppingList">Crear lista</button><button type="button" class="btn" id="cancelShoppingList">Cancelar</button></div>
-  <div class="shopping-add-row"><input id="shoppingItemInput" maxlength="100" placeholder="Añadir producto (por ejemplo, leche)"><button type="button" class="btn primary" id="addShoppingItem">＋ Añadir</button></div>
-  <div id="shoppingItems" class="shopping-items"></div>
-  <div class="shopping-footer"><span id="shoppingProgress" class="small">0 productos</span><button type="button" class="btn" id="clearBoughtItems">Quitar productos marcados</button></div>
+  <div class="shopping-panel-head"><h2>Listas de compras</h2><button type="button" class="btn primary" id="newShoppingList" aria-expanded="false">＋ Nueva lista</button></div>
+  <div class="shopping-create-list" id="shoppingCreateList" hidden>
+   <div class="field"><label for="shoppingListName">Nombre de la nueva lista</label><input id="shoppingListName" maxlength="50" placeholder="Ej. Supermercado, farmacia…"></div>
+   <button type="button" class="btn primary" id="saveShoppingList">Crear lista</button>
+  </div>
+  <div id="shoppingListsContainer" class="shopping-lists-container" hidden></div>
  </div>
 </section>
 
@@ -684,17 +970,46 @@ body.dark[data-palette] .btn.primary{color:white!important}
 
 
 <section class="view" id="planning">
- <div class="planning-intro card"><div><div class="metric-label">PLANIFICACIÓN FINANCIERA</div><h2>Simula antes de decidir</h2><p class="small">Prueba distintos presupuestos y observa cómo cambiaría tu balance. Los datos simulados nunca se guardan como movimientos reales.</p></div></div>
- <div class="card section"><div class="section-head"><h2>Punto de partida</h2><div class="mode-switch"><button class="btn active" type="button" data-plan-mode="history">Usar historial</button><button class="btn" type="button" data-plan-mode="zero">Empezar desde cero</button></div></div><div id="planningHistoryNote" class="notice"></div><div class="planning-inputs"><div class="field"><label for="planIncome">Ingreso mensual estimado (MXN)</label><input id="planIncome" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="planSavings">Ahorro mensual deseado (MXN)</label><input id="planSavings" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="planStartingBalance">Saldo inicial simulado (MXN)</label><input id="planStartingBalance" type="number" step="0.01" value="0"></div><div class="field"><label for="planMonths">Horizonte de proyección</label><select id="planMonths"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select></div></div><div class="section-head plan-budget-head"><h3>Presupuesto por categoría</h3><button class="btn" type="button" id="planResetHistory">Restablecer valores del historial</button></div><div id="planCategories" class="plan-categories"></div></div>
- <div class="grid section" id="planResults"><div class="card"><div class="metric-label">Gasto mensual planeado</div><div class="metric" id="planExpenseTotal">$0</div></div><div class="card"><div class="metric-label">Disponible mensual</div><div class="metric" id="planMonthlyBalance">$0</div></div><div class="card"><div class="metric-label">Saldo proyectado</div><div class="metric" id="planProjectedBalance">$0</div><div class="sub" id="planProjectionCaption">En 6 meses</div></div><div class="card"><div class="metric-label">Margen después del ahorro</div><div class="metric" id="planAfterSaving">$0</div></div></div>
- <div class="notice section" id="planWarning">Las proyecciones son escenarios matemáticos, no predicciones ni saldos reales.</div>
+ <div class="planning-hero">
+  <div class="planning-hero-copy">
+   <div class="metric-label">PLANIFICACIÓN FINANCIERA</div>
+   <h2>Diseña tu próximo escenario</h2>
+   <p>Explora cómo cambiarían tus finanzas al ajustar ingresos, gastos y ahorro. Todo lo que pruebes aquí es independiente de tus movimientos reales.</p>
+  </div>
+  <div class="planning-hero-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 52V12M8 52h48"/><path d="m16 42 12-13 9 7 15-20"/><path d="M42 16h10v10"/><circle cx="16" cy="42" r="2"/><circle cx="28" cy="29" r="2"/><circle cx="37" cy="36" r="2"/><circle cx="52" cy="16" r="2"/></svg></div>
+ </div>
+ <div class="planning-workspace card section">
+  <div class="planning-section-head">
+   <div class="planning-section-title"><span class="planning-step">01</span><div><h2>Punto de partida</h2><p>Elige de dónde quieres comenzar tu simulación.</p></div></div>
+   <div class="mode-switch" role="group" aria-label="Origen de la simulación"><button class="btn active" type="button" data-plan-mode="history">Usar historial</button><button class="btn" type="button" data-plan-mode="zero">Empezar desde cero</button></div>
+  </div>
+  <div id="planningHistoryNote" class="notice planning-history-note"></div>
+  <div class="planning-inputs">
+   <div class="field"><label for="planIncome">Ingreso mensual estimado (MXN)</label><input id="planIncome" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label for="planSavings">Ahorro mensual deseado (MXN)</label><input id="planSavings" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label for="planStartingBalance">Saldo inicial simulado (MXN)</label><input id="planStartingBalance" type="number" step="0.01" value="0"></div>
+   <div class="field"><label for="planMonthsToggle">Horizonte de proyección</label><div class="visual-picker plan-horizon-picker" id="planMonthsPicker"><button type="button" class="visual-picker-trigger" id="planMonthsToggle" aria-expanded="false"><span id="planMonthsCurrent">6 meses</span><span class="picker-chevron">▾</span></button><div class="visual-picker-menu" id="planMonthsMenu" hidden></div></div><select id="planMonths" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select></div>
+  </div>
+  <div class="planning-budget-block">
+   <div class="planning-section-head planning-budget-head-v85"><div class="planning-section-title"><span class="planning-step">02</span><div><h2>Presupuesto por categoría</h2><p>Ajusta cuánto planeas destinar cada mes.</p></div></div><button class="btn" type="button" id="planResetHistory">Restablecer historial</button></div>
+   <div id="planCategories" class="plan-categories"></div>
+  </div>
+ </div>
+ <div class="planning-results-head"><div><div class="metric-label">RESULTADO DEL ESCENARIO</div><h2>Tu proyección</h2></div><span class="planning-result-tag">Simulación · No modifica tus datos</span></div>
+ <div class="grid section" id="planResults">
+  <div class="card plan-result-card"><div class="plan-result-icon">↘</div><div class="metric-label">Gasto mensual planeado</div><div class="metric" id="planExpenseTotal">$0</div><div class="sub">Suma de las categorías</div></div>
+  <div class="card plan-result-card"><div class="plan-result-icon">＋</div><div class="metric-label">Disponible mensual</div><div class="metric" id="planMonthlyBalance">$0</div><div class="sub">Después de los gastos</div></div>
+  <div class="card plan-result-card plan-result-featured"><div class="plan-result-icon">⌁</div><div class="metric-label">Saldo proyectado</div><div class="metric" id="planProjectedBalance">$0</div><div class="sub" id="planProjectionCaption">En 6 meses</div></div>
+  <div class="card plan-result-card"><div class="plan-result-icon">◎</div><div class="metric-label">Margen después del ahorro</div><div class="metric" id="planAfterSaving">$0</div><div class="sub">Disponible tras ahorrar</div></div>
+ </div>
+ <div class="notice section planning-warning" id="planWarning">Las proyecciones son escenarios matemáticos, no predicciones ni saldos reales.</div>
 </section>
 
-<section class="view" id="settings"><div class="card"><h2 style="font-size:17px">Ajustes y apariencia</h2><div class="settings-list">
+<section class="view" id="settings"><div class="card"><div class="settings-list">
  <div class="setting"><div><b>Apariencia</b><div class="small" id="themeDescription">Estás usando el tema claro.</div></div><button class="btn" id="themeToggle" type="button">Activar modo oscuro</button></div>
  <div class="setting"><div class="setting-wide"><b>Fondo personalizado</b><div class="small">Elige una imagen de tu galería y ajusta su transparencia.</div><input type="file" id="backgroundFile" accept="image/*" hidden><div class="filterline"><button class="btn" id="chooseBackground">Elegir imagen</button><button class="btn" id="removeBackground">Quitar fondo</button></div><div class="opacity-control"><label for="backgroundOpacity">Opacidad</label><input type="range" id="backgroundOpacity" min="0" max="100" value="18"><b id="opacityPercent">18%</b></div></div></div>
   <div class="setting"><div><b>Paleta de colores</b><div class="small">Cambia los tonos de la interfaz sin alterar el logotipo.</div></div><div class="visual-picker" id="palettePicker"><button type="button" class="visual-picker-trigger" id="palettePickerToggle" aria-expanded="false"><span class="palette-swatches" id="paletteCurrentSwatches"></span><span id="paletteCurrentName">Azul editorial</span><span class="picker-chevron">▾</span></button><div class="visual-picker-menu" id="palettePickerMenu" hidden></div></div><select class="preference-select visually-hidden" id="paletteSelect" aria-hidden="true" tabindex="-1"><option value="blue">Azul editorial</option><option value="green">Verde natural</option><option value="violet">Violeta</option><option value="graphite">Grafito</option><option value="terracotta">Terracota</option><option value="teal">Turquesa</option><option value="burgundy">Borgoña</option></select></div>
-  <div class="setting"><div><b>Tipografía</b><div class="small">Fuentes del sistema para mantener compatibilidad sin conexión.</div></div><div class="visual-picker" id="fontPicker"><button type="button" class="visual-picker-trigger" id="fontPickerToggle" aria-expanded="false"><span id="fontCurrentName">Inter</span><span class="picker-chevron">▾</span></button><div class="visual-picker-menu font-picker-menu" id="fontPickerMenu" hidden></div></div><select class="preference-select visually-hidden" id="fontSelect" aria-hidden="true" tabindex="-1"><option value="inter">Inter / sistema</option><option value="trebuchet">Trebuchet MS</option><option value="arial">Arial</option><option value="georgia">Georgia</option></select></div>
+  <div class="setting"><div><b>Tipografía</b><div class="small">Fuentes del sistema para mantener compatibilidad sin conexión.</div></div><div class="visual-picker" id="fontPicker"><button type="button" class="visual-picker-trigger" id="fontPickerToggle" aria-expanded="false"><span id="fontCurrentName">Inter</span><span class="picker-chevron">▾</span></button><div class="visual-picker-menu font-picker-menu" id="fontPickerMenu" hidden></div></div><select class="preference-select visually-hidden" id="fontSelect" aria-hidden="true" tabindex="-1"><option value="inter">Inter / sistema</option><option value="trebuchet">Trebuchet MS</option><option value="arial">Arial</option><option value="georgia">Georgia</option><option value="courier">Courier New</option><option value="palatino">Palatino</option><option value="impact">Impact</option></select></div>
  <div class="setting"><div><b>Exportar movimientos CSV</b><div class="small">Para abrirlos en Excel o Google Sheets.</div></div><button class="btn" id="csvBtn">Exportar CSV</button></div>
 
  <div class="setting"><div><b>Descargar respaldo completo</b><div class="small">Incluye movimientos, presupuestos, metas, servicios, pagos pendientes y listas de compras.</div></div><button class="btn" id="jsonBtn">Descargar JSON</button></div>
@@ -707,7 +1022,10 @@ body.dark[data-palette] .btn.primary{color:white!important}
 <form id="txForm"><div class="formgrid"><div class="field"><label for="type">Tipo</label><select id="type"><option value="expense">Gasto</option><option value="income">Ingreso</option><option value="saving">Ahorro</option></select></div><div class="field"><label for="amount">Importe (MXN)</label><input id="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label for="category">Categoría</label><select id="category"></select></div><div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div><div class="field full"><label for="description">Descripción</label><input id="description" maxlength="100" required></div>
 <div class="field full tx-tags" id="expenseMetaFields"><label class="checkline"><input type="checkbox" id="isMicroExpense"> Marcar como gasto hormiga</label><label class="checkline"><input type="checkbox" id="isRecurringExpense" checked> Gasto fijo</label><label class="checkline"><input type="checkbox" id="isOneTimeExpense"> Gasto único</label><div class="field" id="recurrenceFrequencyField" hidden><label for="transactionFrequency">Frecuencia</label><select id="transactionFrequency"><option value="weekly">Semanal</option><option value="monthly" selected>Mensual</option><option value="quarterly">Cada 3 meses</option><option value="yearly">Anual</option></select></div></div></div><div class="dialog-actions"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Guardar movimiento</button></div></form></div></div>
 <div class="modal" id="budgetModal"><div class="dialog"><div class="dialog-head"><h2>Configurar presupuesto</h2><button class="close" id="closeBudget">✕</button></div><form id="budgetForm"><div class="formgrid"><div class="field"><label for="budgetCategory">Categoría</label><select id="budgetCategory"></select></div><div class="field"><label for="budgetAmount">Límite (MXN)</label><input type="number" id="budgetAmount" min="0.01" step="0.01" required></div><div class="field full"><label for="budgetPeriodType">Periodicidad</label><select id="budgetPeriodType"><option value="weekly">Semanal</option><option value="monthly" selected>Mensual</option><option value="yearly">Anual</option></select></div></div><div class="dialog-actions"><button type="button" class="btn" id="cancelBudget">Cancelar</button><button class="btn primary">Guardar presupuesto</button></div></form></div></div>
-<div class="modal" id="periodModal"><div class="dialog"><div class="dialog-head"><h2>Seleccionar periodo</h2><button class="close" id="closePeriod">✕</button></div><div class="formgrid"><div class="field full"><label for="periodPreset">Periodo</label><select id="periodPreset"><option value="week">Esta semana</option><option value="month" selected>Este mes</option><option value="last7">Últimos 7 días</option><option value="last30">Últimos 30 días</option><option value="custom">Personalizado</option><option value="all">Todo el historial</option></select></div><div class="field" id="fromField" hidden><label for="dateFrom">Desde</label><input type="date" id="dateFrom"></div><div class="field" id="toField" hidden><label for="dateTo">Hasta</label><input type="date" id="dateTo"></div></div><div class="dialog-actions"><button class="btn" id="cancelPeriod">Cancelar</button><button class="btn primary" id="applyPeriod">Aplicar periodo</button></div></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="periodModal"><div class="dialog"><div class="dialog-head"><h2>Seleccionar periodo</h2><button class="close" id="closePeriod">✕</button></div><div class="formgrid"><div class="field full"><label for="periodPresetToggle">Periodo</label><div class="visual-picker period-preset-picker" id="periodPresetPicker">
+<button type="button" class="visual-picker-trigger" id="periodPresetToggle" aria-expanded="false"><span id="periodPresetCurrent">Este mes</span><span class="picker-chevron">▾</span></button>
+<div class="visual-picker-menu" id="periodPresetMenu" hidden></div>
+</div><select id="periodPreset" class="visually-hidden" hidden aria-hidden="true" tabindex="-1"><option value="week">Esta semana</option><option value="month" selected>Este mes</option><option value="last7">Últimos 7 días</option><option value="last30">Últimos 30 días</option><option value="custom">Personalizado</option><option value="all">Todo el historial</option></select></div><div class="field" id="fromField" hidden><label for="dateFrom">Desde</label><input type="date" id="dateFrom"></div><div class="field" id="toField" hidden><label for="dateTo">Hasta</label><input type="date" id="dateTo"></div></div><div class="dialog-actions"><button class="btn" id="cancelPeriod">Cancelar</button><button class="btn primary" id="applyPeriod">Aplicar periodo</button></div></div></div><div class="toast" id="toast"></div>
 
 <script>
 const CATS={expense:["Alimentación","Restaurantes","Transporte","Vivienda","Servicios","Estudios","Salud","Ocio","Tecnología","Microtransacciones","Ropa","Otros"],income:["Apoyo familiar","Beca","Trabajo","Venta","Otros ingresos"],saving:["Ahorro general","Fondo de emergencia","Meta personal"]};
@@ -972,7 +1290,20 @@ const oldBudgetRender=render;
 window.render=function(){oldBudgetRender();refreshFree();pieRender();const list=$("budgetList");if(list){list.querySelectorAll(".budget-row").forEach(row=>{const cat=row.querySelector("b")?.textContent;if(!cat)return;let actions=row.querySelector(".budget-actions");if(!actions){actions=document.createElement("span");actions.className="budget-actions";actions.innerHTML=`<button class="btn" data-budget-edit="${esc2(cat)}">Editar</button> <button class="btn danger" data-budget-delete="${esc2(cat)}">Eliminar</button>`;row.appendChild(actions)}})}};
 
 const bgKey="mi-finanzas-background";let bg=null;try{bg=localStorage.getItem(bgKey);$("backgroundOpacity").value=localStorage.getItem("mi-finanzas-background-opacity")||18}catch(e){}
-function setBg(){if(bg){document.body.classList.add("bg-custom");document.body.style.setProperty("--custom-bg",`url("${bg}")`);document.body.style.setProperty("--custom-bg-opacity",Number($("backgroundOpacity").value)/100)}else{document.body.classList.remove("bg-custom");document.body.style.removeProperty("--custom-bg")}}
+const bgLayer=$("customBackgroundLayer"),bgImage=$("customBackgroundImage");
+function setBg(){
+ if(bg){
+  document.body.classList.add("bg-custom");
+  document.body.style.setProperty("--custom-bg-opacity",Number($("backgroundOpacity").value)/100);
+  if(bgLayer){bgLayer.hidden=false;bgLayer.style.opacity=String(Number($("backgroundOpacity").value)/100)}
+  // Do not replace/redecode the image during scroll or ordinary renders; only when the source changes.
+  if(bgImage&&bgImage.getAttribute("src")!==bg)bgImage.setAttribute("src",bg);
+ }else{
+  document.body.classList.remove("bg-custom");document.body.style.removeProperty("--custom-bg");
+  if(bgLayer){bgLayer.hidden=true;bgLayer.style.opacity="0"}
+  if(bgImage)bgImage.removeAttribute("src");
+ }
+}
 setBg();
 $("chooseBackground").onclick=()=>$("backgroundFile").click();
 $("backgroundFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let url=URL.createObjectURL(f),img=new Image();img.onload=()=>{let scale=Math.min(1,1500/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);bg=c.toDataURL("image/jpeg",.78);try{localStorage.setItem(bgKey,bg)}catch(err){toast("La imagen es demasiado grande para guardarse")}setBg();URL.revokeObjectURL(url);toast("Fondo actualizado")};img.onerror=()=>{URL.revokeObjectURL(url);toast("No se pudo leer la imagen")};img.src=url}catch(err){toast("No se pudo procesar la imagen")}e.target.value=""};
@@ -1124,12 +1455,12 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
  }
 
  // Collapsible forms: opening/closing never clears unsaved values.
- [['goalForm','Nueva meta de ahorro'],['serviceForm','Añadir servicio'],['pendingForm','Añadir gasto pendiente']].forEach(([formId,title])=>{
+ [['goalForm','Nueva meta de ahorro','＋ Añadir meta'],['serviceForm','Añadir servicio','＋ Añadir servicio'],['pendingForm','Añadir gasto pendiente','＋ Añadir pendiente']].forEach(([formId,title,closedLabel])=>{
   const form=$(formId);if(!form)return;form.hidden=true;form.classList.add('collapsible-form');
   const card=form.closest('.card');if(!card)return;card.classList.add('form-card');
-  const head=card.querySelector('.section-head');if(head){let toggle=document.createElement('button');toggle.type='button';toggle.className='form-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir '+title);toggle.textContent='+';head.appendChild(toggle);toggle.addEventListener('click',()=>{form.hidden=!form.hidden;toggle.textContent=form.hidden?'+':'−';toggle.setAttribute('aria-expanded',String(!form.hidden));});
-   const actions=form.querySelector('.dialog-actions');if(actions){const collapse=document.createElement('button');collapse.type='button';collapse.className='btn form-collapse';collapse.textContent='Colapsar';collapse.addEventListener('click',()=>{form.hidden=true;toggle.textContent='+';toggle.setAttribute('aria-expanded','false')});actions.insertBefore(collapse,actions.firstChild);}
-   form.addEventListener('submit',()=>{setTimeout(()=>{form.hidden=true;toggle.textContent='+';toggle.setAttribute('aria-expanded','false')},0)});
+  const head=card.querySelector('.section-head');if(head){let toggle=document.createElement('button');toggle.type='button';toggle.className='form-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir '+title);toggle.textContent=closedLabel;head.appendChild(toggle);toggle.addEventListener('click',()=>{form.hidden=!form.hidden;toggle.textContent=form.hidden?closedLabel:'− Cerrar formulario';toggle.setAttribute('aria-label',form.hidden?'Abrir '+title:'Cerrar '+title);toggle.setAttribute('aria-expanded',String(!form.hidden));});
+   const actions=form.querySelector('.dialog-actions');if(actions){const collapse=document.createElement('button');collapse.type='button';collapse.className='btn form-collapse';collapse.textContent='Cerrar formulario';collapse.addEventListener('click',()=>{form.hidden=true;toggle.textContent=closedLabel;toggle.setAttribute('aria-label','Abrir '+title);toggle.setAttribute('aria-expanded','false')});actions.insertBefore(collapse,actions.firstChild);}
+   form.addEventListener('submit',()=>{setTimeout(()=>{form.hidden=true;toggle.textContent=closedLabel;toggle.setAttribute('aria-label','Abrir '+title);toggle.setAttribute('aria-expanded','false')},0)});
   }
  });
 
@@ -1179,7 +1510,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
  const paletteSelect=$('paletteSelect'),fontSelect=$('fontSelect');
  const palettes={blue:{},green:{},violet:{},graphite:{}};
  function applyPalette(v){document.body.dataset.palette=palettes[v]?v:'blue';if(paletteSelect)paletteSelect.value=document.body.dataset.palette;safeSet('mi-finanzas-palette',document.body.dataset.palette);const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=document.body.classList.contains('dark')?'#101722':({blue:'#142235',green:'#18352e',violet:'#28233e',graphite:'#292c30'}[document.body.dataset.palette]||'#142235')}
- function applyFont(v){const valid=['inter','trebuchet','arial','georgia'].includes(v)?v:'inter';document.body.dataset.font=valid;if(fontSelect)fontSelect.value=valid;safeSet('mi-finanzas-font',valid)}
+ function applyFont(v){const valid=['inter','trebuchet','arial','georgia','courier','palatino','impact'].includes(v)?v:'inter';document.body.dataset.font=valid;if(fontSelect)fontSelect.value=valid;safeSet('mi-finanzas-font',valid)}
  applyPalette(safeGet('mi-finanzas-palette','blue'));applyFont(safeGet('mi-finanzas-font','inter'));
  paletteSelect?.addEventListener('change',()=>applyPalette(paletteSelect.value));fontSelect?.addEventListener('change',()=>applyFont(fontSelect.value));
  function refreshOpacity(){const input=$('backgroundOpacity'),label=$('opacityPercent');if(input&&label)label.textContent=`${input.value}%`}
@@ -1247,14 +1578,22 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
  paletteSelect?.addEventListener('change',()=>setPaletteVisual(paletteSelect.value));
  const currentPalette=read('mi-finanzas-palette','blue');setPaletteVisual(currentPalette);
 
+ // Projection horizon uses the same custom selector design as the palette and font pickers.
+ const horizonSelect=$('planMonths'),horizonMenu=$('planMonthsMenu'),horizonToggle=$('planMonthsToggle'),horizonCurrent=$('planMonthsCurrent');
+ const horizonOptions=[['3','3 meses'],['6','6 meses'],['12','12 meses']];
+ function syncHorizonLabel(){if(horizonSelect&&horizonCurrent){const choice=horizonOptions.find(x=>x[0]===horizonSelect.value)||horizonOptions[1];horizonCurrent.textContent=choice[1]}horizonMenu?.querySelectorAll('[data-plan-months]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.planMonths===horizonSelect?.value)))}
+ if(horizonMenu){horizonMenu.innerHTML=horizonOptions.map(([value,label])=>`<button type="button" class="visual-picker-option" data-plan-months="${value}" aria-selected="false"><span class="option-label">${label}</span><span class="option-sample">${value}M</span></button>`).join('');horizonMenu.addEventListener('click',e=>{const b=e.target.closest('[data-plan-months]');if(!b||!horizonSelect)return;horizonSelect.value=b.dataset.planMonths;horizonSelect.dispatchEvent(new Event('change',{bubbles:true}));syncHorizonLabel();horizonMenu.hidden=true;horizonToggle?.setAttribute('aria-expanded','false')})}
+ horizonToggle?.addEventListener('click',()=>{horizonMenu.hidden=!horizonMenu.hidden;horizonToggle.setAttribute('aria-expanded',String(!horizonMenu.hidden));if(paletteMenu)paletteMenu.hidden=true;if(fontMenu)fontMenu.hidden=true});
+ horizonSelect?.addEventListener('change',syncHorizonLabel);syncHorizonLabel();
+
  // Font picker samples each font in its own typeface.
- const fontDefs={inter:{name:'Inter',css:'Inter,system-ui,sans-serif'},trebuchet:{name:'Trebuchet MS',css:'"Trebuchet MS",Arial,sans-serif'},arial:{name:'Arial',css:'Arial,sans-serif'},georgia:{name:'Georgia',css:'Georgia,serif'}};
+ const fontDefs={inter:{name:'Inter',css:'Inter,system-ui,sans-serif'},trebuchet:{name:'Trebuchet MS',css:'"Trebuchet MS",Arial,sans-serif'},arial:{name:'Arial',css:'Arial,sans-serif'},georgia:{name:'Georgia',css:'Georgia,serif'},courier:{name:'Courier New',css:'"Courier New",monospace'},palatino:{name:'Palatino',css:'"Palatino Linotype","Book Antiqua",Palatino,serif'},impact:{name:'Impact',css:'Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif'}};
  const fontSelect=$('fontSelect'),fontMenu=$('fontPickerMenu'),fontToggle=$('fontPickerToggle');
  function setFontVisual(id){if(!fontDefs[id])id='inter';if(fontSelect)fontSelect.value=id;document.body.dataset.font=id;safe('mi-finanzas-font',id);if($('fontCurrentName')){$('fontCurrentName').textContent=fontDefs[id].name;$('fontCurrentName').style.fontFamily=fontDefs[id].css}fontMenu?.querySelectorAll('[data-font-choice]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.fontChoice===id)));}
  if(fontMenu){fontMenu.innerHTML=Object.entries(fontDefs).map(([id,d])=>`<button type="button" class="visual-picker-option" data-font-choice="${id}" aria-selected="false"><span class="option-label" style="font-family:${d.css}">${d.name}</span><span class="option-sample" style="font-family:${d.css}">Aa 123</span></button>`).join('');fontMenu.addEventListener('click',e=>{const b=e.target.closest('[data-font-choice]');if(!b)return;setFontVisual(b.dataset.fontChoice);fontMenu.hidden=true;fontToggle?.setAttribute('aria-expanded','false')});}
  fontToggle?.addEventListener('click',()=>{fontMenu.hidden=!fontMenu.hidden;fontToggle.setAttribute('aria-expanded',String(!fontMenu.hidden));if(paletteMenu)paletteMenu.hidden=true});
  fontSelect?.addEventListener('change',()=>setFontVisual(fontSelect.value));setFontVisual(read('mi-finanzas-font','inter'));
- document.addEventListener('click',e=>{if(!e.target.closest('#palettePicker')){if(paletteMenu)paletteMenu.hidden=true;paletteToggle?.setAttribute('aria-expanded','false')}if(!e.target.closest('#fontPicker')){if(fontMenu)fontMenu.hidden=true;fontToggle?.setAttribute('aria-expanded','false')}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#palettePicker')){if(paletteMenu)paletteMenu.hidden=true;paletteToggle?.setAttribute('aria-expanded','false')}if(!e.target.closest('#fontPicker')){if(fontMenu)fontMenu.hidden=true;fontToggle?.setAttribute('aria-expanded','false')}if(!e.target.closest('#planMonthsPicker')){if(horizonMenu)horizonMenu.hidden=true;horizonToggle?.setAttribute('aria-expanded','false')}});
  function syncSystemTheme(){const id=document.body.dataset.palette||'blue';const d=paletteDefs[id]||paletteDefs.blue;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',document.body.classList.contains('dark')?d.themeDark:d.themeLight)}
  $('themeToggle')?.addEventListener('click',()=>setTimeout(syncSystemTheme,0));syncSystemTheme();
 
@@ -1264,10 +1603,23 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
  const periodLabel={weekly:'Semanal',monthly:'Mensual',yearly:'Anual'};
  function budgetRange(period){const now=parseDate(today());if(period==='weekly'){const from=startWeek(now);return {from:iso(from),to:iso(shift(from,6))}}if(period==='yearly')return {from:`${now.getFullYear()}-01-01`,to:`${now.getFullYear()}-12-31`};return {from:iso(new Date(now.getFullYear(),now.getMonth(),1)),to:iso(new Date(now.getFullYear(),now.getMonth()+1,0))}}
  function budgetSpent(cat,period){const r=budgetRange(period);return data.transactions.filter(t=>t.type==='expense'&&t.category===cat&&t.date>=r.from&&t.date<=r.to).reduce((a,t)=>a+Number(t.amount||0),0)}
- function budgetRows(){data.budgetMeta=data.budgetMeta||{};return Object.keys(data.budgets||{}).filter(c=>Number(data.budgets[c])>0).sort((a,b)=>{const ao=Number(data.budgetMeta[a]?.order??9999),bo=Number(data.budgetMeta[b]?.order??9999);return ao-bo||a.localeCompare(b,'es')})}
+ function budgetRows(period=null){data.budgetMeta=data.budgetMeta||{};return Object.keys(data.budgets||{}).filter(c=>Number(data.budgets[c])>0&&(!period||(data.budgetMeta[c]?.period||'monthly')===period)).sort((a,b)=>{const ao=Number(data.budgetMeta[a]?.order??9999),bo=Number(data.budgetMeta[b]?.order??9999);return ao-bo||a.localeCompare(b,'es')})}
  function renderBudgetV81(){
-  data.budgetMeta=data.budgetMeta||{};const cats=budgetRows(),list=$('budgetList');if(list){list.innerHTML=cats.length?cats.map((cat,i)=>{const m=data.budgetMeta[cat]||{period:'monthly',order:i},period=['weekly','monthly','yearly'].includes(m.period)?m.period:'monthly',limit=Number(data.budgets[cat])||0,spent=budgetSpent(cat,period),pct=limit?spent/limit*100:0,r=budgetRange(period);return `<div class="budget-manage-row"><div><div class="budget-manage-title">${escHtml(cat)}</div><div class="budget-manage-meta">${periodLabel[period]} · ${fmtMoney(spent)} de ${fmtMoney(limit)} · ${r.from} a ${r.to}</div></div><div class="budget-manage-actions"><button type="button" class="btn" data-budget-up="${escHtml(cat)}" aria-label="Mover ${escHtml(cat)} hacia arriba" ${i===0?'disabled':''}>↑</button><button type="button" class="btn" data-budget-down="${escHtml(cat)}" aria-label="Mover ${escHtml(cat)} hacia abajo" ${i===cats.length-1?'disabled':''}>↓</button><button type="button" class="btn" data-budget-edit-v81="${escHtml(cat)}">Editar</button><button type="button" class="btn danger" data-budget-delete-v81="${escHtml(cat)}">Eliminar</button></div><div class="budget-manage-bar"><div class="track"><div class="fill" style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--red)':pct>80?'#d69a40':'var(--accent)'}"></div></div><div class="small"><span>${pct.toFixed(0)}% utilizado</span><span>${fmtMoney(Math.max(0,limit-spent))} disponibles</span></div></div></div>`}).join(''):'<div class="empty">Aún no tienes presupuestos. Añade uno para comenzar.</div>'}
-  const summary=$('budgetSummary');if(summary){summary.innerHTML=cats.length?cats.slice(0,5).map(cat=>{const m=data.budgetMeta[cat]||{period:'monthly'},period=m.period||'monthly',spent=budgetSpent(cat,period),limit=Number(data.budgets[cat])||0,pct=limit?Math.min(100,spent/limit*100):0;return `<div class="budget-row"><span>${escHtml(cat)} <span class="small">· ${periodLabel[period]}</span></span><span class="small">${fmtMoney(spent)} / ${fmtMoney(limit)}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`}).join(''):'<div class="empty">Aún no configuraste presupuestos.</div>'}
+  data.budgetMeta=data.budgetMeta||{};const list=$('budgetList');
+  if(list){
+   const periodOrder=['weekly','monthly','yearly'];
+   const groups=periodOrder.map(period=>({period,cats:budgetRows(period)})).filter(g=>g.cats.length);
+   list.innerHTML=groups.length?groups.map(group=>{
+    const {period,cats}=group;
+    const title={weekly:'Presupuestos semanales',monthly:'Presupuestos mensuales',yearly:'Presupuestos anuales'}[period];
+    const rows=cats.map((cat,i)=>{
+     const limit=Number(data.budgets[cat])||0,spent=budgetSpent(cat,period),pct=limit?spent/limit*100:0;
+     return `<div class="budget-manage-row"><div><div class="budget-manage-title">${escHtml(cat)}</div><div class="budget-manage-meta">${fmtMoney(spent)} utilizados de ${fmtMoney(limit)}</div></div><div class="budget-manage-actions"><button type="button" class="btn" data-budget-up="${escHtml(cat)}" aria-label="Mover ${escHtml(cat)} hacia arriba" ${i===0?'disabled':''}>↑</button><button type="button" class="btn" data-budget-down="${escHtml(cat)}" aria-label="Mover ${escHtml(cat)} hacia abajo" ${i===cats.length-1?'disabled':''}>↓</button><button type="button" class="btn" data-budget-edit-v81="${escHtml(cat)}">Editar</button><button type="button" class="btn danger" data-budget-delete-v81="${escHtml(cat)}">Eliminar</button></div><div class="budget-manage-bar"><div class="track"><div class="fill" style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--red)':pct>80?'#d69a40':'var(--accent)'}"></div></div><div class="small"><span>${pct.toFixed(0)}% utilizado</span><span>${fmtMoney(Math.max(0,limit-spent))} disponibles</span></div></div></div>`;
+    }).join('');
+    return `<section class="budget-period-group" data-budget-group="${period}"><h3 class="budget-period-heading">${title}</h3>${rows}</section>`;
+   }).join(''):'<div class="empty">Aún no tienes presupuestos. Añade uno para comenzar.</div>';
+  }
+  const summary=$('budgetSummary');if(summary){const cats=budgetRows();summary.innerHTML=cats.length?cats.slice(0,5).map(cat=>{const period=data.budgetMeta[cat]?.period||'monthly',spent=budgetSpent(cat,period),limit=Number(data.budgets[cat])||0,pct=limit?Math.min(100,spent/limit*100):0;return `<div class="budget-row"><span>${escHtml(cat)}</span><span class="small">${fmtMoney(spent)} / ${fmtMoney(limit)}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`}).join(''):'<div class="empty">Aún no configuraste presupuestos.</div>'}
   const head=$('budgetBtn');if(head){const available=budgetCategoryNames.filter(c=>!Object.prototype.hasOwnProperty.call(data.budgets,c));head.disabled=available.length===0;head.textContent=available.length?'＋ Añadir presupuesto':'Todas las categorías ya tienen presupuesto'}
  }
  function fillBudgetCategories(editCat){const sel=$('budgetCategory');if(!sel)return;const all=budgetCategoryNames;const available=all.filter(c=>!Object.prototype.hasOwnProperty.call(data.budgets,c)||c===editCat);sel.innerHTML=available.map(c=>`<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');if(editCat){sel.value=editCat;sel.disabled=true}else{sel.disabled=false}}
@@ -1276,29 +1628,45 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
  $('closeBudget')?.addEventListener('click',()=>{$('budgetModal').classList.remove('open');editingBudgetCat=null});$('cancelBudget')?.addEventListener('click',()=>{$('budgetModal').classList.remove('open');editingBudgetCat=null});
  // Replace legacy submit handler with one explicit save path.
  if($('budgetForm'))$('budgetForm').onsubmit=e=>{e.preventDefault();const cat=$('budgetCategory').value,amount=Number($('budgetAmount').value),period=$('budgetPeriodType').value;if(!cat||!Number.isFinite(amount)||amount<=0)return;if(!editingBudgetCat&&Object.prototype.hasOwnProperty.call(data.budgets,cat)){toast('Esta categoría ya tiene un presupuesto');return}const order=editingBudgetCat?(data.budgetMeta[cat]?.order??budgetRows().length):budgetRows().length;data.budgets[cat]=amount;data.budgetMeta[cat]={period,order};persist();$('budgetModal').classList.remove('open');editingBudgetCat=null;toast('Presupuesto guardado')};
- document.addEventListener('click',e=>{const edit=e.target.closest('[data-budget-edit-v81]'),del=e.target.closest('[data-budget-delete-v81]'),up=e.target.closest('[data-budget-up]'),down=e.target.closest('[data-budget-down]');if(edit){openBudgetV81(edit.dataset.budgetEditV81);return}if(del){const cat=del.dataset.budgetDeleteV81;if(confirm(`¿Eliminar el presupuesto de ${cat}?`)){delete data.budgets[cat];delete data.budgetMeta[cat];persist();toast('Presupuesto eliminado')}return}if(up||down){const cat=(up||down).dataset[up?'budgetUp':'budgetDown'],cats=budgetRows(),i=cats.indexOf(cat),j=i+(up?-1:1);if(i<0||j<0||j>=cats.length)return;[cats[i],cats[j]]=[cats[j],cats[i]];cats.forEach((c,k)=>{data.budgetMeta[c]=data.budgetMeta[c]||{period:'monthly'};data.budgetMeta[c].order=k});persist()}});
+ document.addEventListener('click',e=>{const edit=e.target.closest('[data-budget-edit-v81]'),del=e.target.closest('[data-budget-delete-v81]'),up=e.target.closest('[data-budget-up]'),down=e.target.closest('[data-budget-down]');if(edit){openBudgetV81(edit.dataset.budgetEditV81);return}if(del){const cat=del.dataset.budgetDeleteV81;if(confirm(`¿Eliminar el presupuesto de ${cat}?`)){delete data.budgets[cat];delete data.budgetMeta[cat];persist();toast('Presupuesto eliminado')}return}if(up||down){const cat=(up||down).dataset[up?'budgetUp':'budgetDown'],period=data.budgetMeta?.[cat]?.period||'monthly',cats=budgetRows(period),i=cats.indexOf(cat),j=i+(up?-1:1);if(i<0||j<0||j>=cats.length)return;[cats[i],cats[j]]=[cats[j],cats[i]];cats.forEach((c,k)=>{data.budgetMeta[c]=data.budgetMeta[c]||{period};data.budgetMeta[c].order=k});persist()}});
  function markMovementTables(){document.querySelectorAll('.table-wrap table').forEach(t=>{if(t.querySelector('th')?.textContent.trim()==='Fecha'&&t.querySelectorAll('th').length>=5)t.classList.add('movement-table')})}
  const oldRender=window.render;window.render=function(){oldRender?.();renderBudgetV81();markMovementTables()};renderBudgetV81();markMovementTables();
 
- // Shopping lists are independent of monetary pending payments.
- let activeShoppingListId=null;
- function ensureShoppingList(){if(!Array.isArray(data.shoppingLists))data.shoppingLists=[];if(!data.shoppingLists.length){data.shoppingLists.push({id:uid(),name:'Supermercado',items:[]});activeShoppingListId=data.shoppingLists[0].id;}if(!activeShoppingListId||!data.shoppingLists.some(x=>x.id===activeShoppingListId))activeShoppingListId=data.shoppingLists[0]?.id||null;}
- function activeShopping(){ensureShoppingList();return data.shoppingLists.find(x=>x.id===activeShoppingListId)||null}
- function renderShopping(){const sel=$('shoppingListSelect'),itemsEl=$('shoppingItems');if(!sel||!itemsEl)return;ensureShoppingList();sel.innerHTML=data.shoppingLists.map(x=>`<option value="${escHtml(x.id)}">${escHtml(x.name)}</option>`).join('');sel.value=activeShoppingListId;const list=activeShopping();itemsEl.innerHTML=list&&list.items.length?list.items.map(x=>`<div class="shopping-item ${x.done?'done':''}"><input type="checkbox" data-shopping-toggle="${escHtml(x.id)}" ${x.done?'checked':''} aria-label="Marcar ${escHtml(x.text)} como comprado"><label>${escHtml(x.text)}</label><button type="button" class="btn danger" data-shopping-delete="${escHtml(x.id)}" aria-label="Eliminar ${escHtml(x.text)}">×</button></div>`).join(''):'<div class="empty">Esta lista está vacía. Añade el primer producto.</div>';const done=list?.items.filter(x=>x.done).length||0,total=list?.items.length||0;$('shoppingProgress').textContent=`${done} de ${total} productos marcados`;}
+ // Shopping lists: create action stays at the top; existing lists render underneath it.
+ function ensureShoppingData(){if(!Array.isArray(data.shoppingLists))data.shoppingLists=[];data.shoppingLists.forEach(list=>{if(!Array.isArray(list.items))list.items=[];if(!list.id)list.id=uid();if(!list.name)list.name='Lista de compras';});}
+ function findShoppingList(id){ensureShoppingData();return data.shoppingLists.find(x=>x.id===id)||null}
+ function renderShopping(){
+  ensureShoppingData();
+  const container=$('shoppingListsContainer'),createPanel=$('shoppingCreateList'),createBtn=$('newShoppingList');
+  if(!container||!createPanel||!createBtn)return;
+  createBtn.textContent=createPanel.hidden?'＋ Nueva lista':'Cancelar lista';
+  createBtn.setAttribute('aria-expanded',String(!createPanel.hidden));
+  const lists=data.shoppingLists;
+  container.hidden=!lists.length;
+  container.innerHTML=lists.map(list=>{
+   const items=list.items||[],done=items.filter(x=>x.done).length,total=items.length;
+   const itemHtml=items.length?items.map(item=>`<div class="shopping-item ${item.done?'done':''}"><input type="checkbox" data-shopping-toggle="${escHtml(item.id)}" ${item.done?'checked':''} aria-label="Marcar ${escHtml(item.text)} como comprado"><label>${escHtml(item.text)}</label><button type="button" class="btn danger" data-shopping-delete-item="${escHtml(item.id)}" aria-label="Eliminar ${escHtml(item.text)}">×</button></div>`).join(''):'<div class="shopping-empty-hint">Todavía no hay productos en esta lista.</div>';
+   return `<article class="shopping-list-card" data-shopping-list="${escHtml(list.id)}"><div class="shopping-list-card-head"><h3>${escHtml(list.name)}</h3><button type="button" class="btn danger shopping-delete-list" data-shopping-delete-list="${escHtml(list.id)}">Eliminar lista</button></div><div class="shopping-add-row"><input type="text" maxlength="100" data-shopping-item-input="${escHtml(list.id)}" placeholder="Añadir producto (por ejemplo, leche)"><button type="button" class="btn primary" data-shopping-add-item="${escHtml(list.id)}">＋ Añadir</button></div><div class="shopping-items">${itemHtml}</div><div class="shopping-footer"><span class="small">${done} de ${total} productos marcados</span><button type="button" class="btn" data-shopping-clear="${escHtml(list.id)}" ${done===0?'disabled':''}>Quitar productos marcados</button></div></article>`;
+  }).join('');
+ }
+ function toggleShoppingCreate(force){const panel=$('shoppingCreateList');if(!panel)return;const opening=typeof force==='boolean'?force:panel.hidden;panel.hidden=!opening;if(!opening)$('shoppingListName').value='';renderShopping();if(opening)$('shoppingListName').focus()}
+ function createShoppingList(){const name=$('shoppingListName').value.trim();if(!name){toast('Escribe un nombre para la lista');$('shoppingListName').focus();return}ensureShoppingData();data.shoppingLists.push({id:uid(),name,items:[]});persist();$('shoppingListName').value='';toggleShoppingCreate(false);renderShopping();toast('Lista creada')}
+ function addShoppingItem(listId){const list=findShoppingList(listId),input=document.querySelector(`[data-shopping-item-input="${CSS.escape(listId)}"]`);if(!list||!input)return;const text=input.value.trim();if(!text){input.focus();return}list.items.push({id:uid(),text,done:false});persist();renderShopping();document.querySelector(`[data-shopping-item-input="${CSS.escape(listId)}"]`)?.focus()}
  function setPendingTab(tab){document.querySelectorAll('[data-pending-tab]').forEach(b=>{const on=b.dataset.pendingTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});$('pendingPaymentsView').hidden=tab!=='payments';$('shoppingListsPanel').hidden=tab!=='shopping';if(tab==='shopping')renderShopping()}
  document.querySelectorAll('[data-pending-tab]').forEach(b=>b.addEventListener('click',()=>setPendingTab(b.dataset.pendingTab)));
- $('shoppingListSelect')?.addEventListener('change',()=>{activeShoppingListId=$('shoppingListSelect').value;renderShopping()});
- $('addShoppingItem')?.addEventListener('click',()=>{const inp=$('shoppingItemInput'),text=inp.value.trim();if(!text)return;const list=activeShopping();list.items.push({id:uid(),text,done:false});persist();renderShopping();inp.value='';inp.focus()});
- $('shoppingItemInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){$('addShoppingItem').click()}});
- $('newShoppingList')?.addEventListener('click',()=>{$('shoppingCreateList').hidden=!$('shoppingCreateList').hidden;$('shoppingListName').focus()});
- $('cancelShoppingList')?.addEventListener('click',()=>{$('shoppingCreateList').hidden=true;$('shoppingListName').value=''});
- $('saveShoppingList')?.addEventListener('click',()=>{const name=$('shoppingListName').value.trim();if(!name){toast('Escribe un nombre para la lista');return}const list={id:uid(),name,items:[]};data.shoppingLists.push(list);activeShoppingListId=list.id;persist();$('shoppingListName').value='';$('shoppingCreateList').hidden=true;renderShopping()});
- $('shoppingListName')?.addEventListener('keydown',e=>{if(e.key==='Enter')$('saveShoppingList').click()});
- $('deleteShoppingList')?.addEventListener('click',()=>{const list=activeShopping();if(!list)return;if(confirm(`¿Eliminar la lista “${list.name}” y sus productos?`)){data.shoppingLists=data.shoppingLists.filter(x=>x.id!==list.id);activeShoppingListId=data.shoppingLists[0]?.id||null;persist();renderShopping()}});
- $('clearBoughtItems')?.addEventListener('click',()=>{const list=activeShopping();if(!list)return;list.items=list.items.filter(x=>!x.done);persist();renderShopping()});
- document.addEventListener('change',e=>{const cb=e.target.closest('[data-shopping-toggle]');if(!cb)return;const list=activeShopping(),item=list?.items.find(x=>x.id===cb.dataset.shoppingToggle);if(item){item.done=cb.checked;persist();renderShopping()}});
- document.addEventListener('click',e=>{const b=e.target.closest('[data-shopping-delete]');if(!b)return;const list=activeShopping();if(list){list.items=list.items.filter(x=>x.id!==b.dataset.shoppingDelete);persist();renderShopping()}});
- // Initial state is created only when a shopping list is opened; stored together with JSON backup.
+ $('newShoppingList')?.addEventListener('click',()=>toggleShoppingCreate());
+ $('saveShoppingList')?.addEventListener('click',createShoppingList);
+ $('shoppingListName')?.addEventListener('keydown',e=>{if(e.key==='Enter')createShoppingList()});
+ $('shoppingListsContainer')?.addEventListener('click',e=>{
+  const add=e.target.closest('[data-shopping-add-item]');if(add){addShoppingItem(add.dataset.shoppingAddItem);return}
+  const delItem=e.target.closest('[data-shopping-delete-item]');if(delItem){const card=delItem.closest('[data-shopping-list]'),list=findShoppingList(card?.dataset.shoppingList);if(list){list.items=list.items.filter(x=>x.id!==delItem.dataset.shoppingDeleteItem);persist();renderShopping()}return}
+  const delList=e.target.closest('[data-shopping-delete-list]');if(delList){const list=findShoppingList(delList.dataset.shoppingDeleteList);if(list&&confirm(`¿Eliminar la lista “${list.name}” y sus productos?`)){data.shoppingLists=data.shoppingLists.filter(x=>x.id!==list.id);persist();renderShopping()}return}
+  const clear=e.target.closest('[data-shopping-clear]');if(clear){const list=findShoppingList(clear.dataset.shoppingClear);if(list){list.items=list.items.filter(x=>!x.done);persist();renderShopping()}return}
+ });
+ $('shoppingListsContainer')?.addEventListener('change',e=>{const checkbox=e.target.closest('[data-shopping-toggle]');if(!checkbox)return;const card=checkbox.closest('[data-shopping-list]'),list=findShoppingList(card?.dataset.shoppingList),item=list?.items.find(x=>x.id===checkbox.dataset.shoppingToggle);if(item){item.done=checkbox.checked;persist();renderShopping()}});
+ $('shoppingListsContainer')?.addEventListener('keydown',e=>{const input=e.target.closest('[data-shopping-item-input]');if(input&&e.key==='Enter'){e.preventDefault();addShoppingItem(input.dataset.shoppingItemInput)}});
+ // Do not create an empty default shopping list: on first opening only the New list action is shown.
+ renderShopping();
 
  // Expense editor defaults to fixed; a one-time expense is an explicit alternative.
  const priorOpenTx=window.openTx;
@@ -1312,5 +1680,80 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 })();
 </script>
+
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const optionHTML=(value,label,selected)=>`<button type="button" class="visual-picker-option" data-picker-value="${String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-selected="${selected?'true':'false'}"><span class="option-label">${label}</span></button>`;
+ const closeMenu=(menu,toggle)=>{if(menu)menu.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false')};
+ const openMenu=(menu,toggle)=>{if(!menu||!toggle)return;menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))};
+ // Current-style native-select replacements use the same palette/font/horizon visual picker.
+ const categorySelect=$('expenseCategoryFilter'),categoryMenu=$('expenseCategoryMenu'),categoryToggle=$('expenseCategoryToggle'),categoryCurrent=$('expenseCategoryCurrent');
+ function syncCategoryPicker(){
+  if(!categorySelect||!categoryMenu)return;
+  const options=[...categorySelect.options];
+  categoryMenu.innerHTML=options.map(o=>optionHTML(o.value,o.textContent,o.value===categorySelect.value)).join('');
+  const current=options.find(o=>o.value===categorySelect.value)||options[0];
+  if(categoryCurrent)categoryCurrent.textContent=current?.textContent||'Todas las categorías';
+ }
+ categoryToggle?.addEventListener('click',()=>{closeMenu($('periodPresetMenu'),$('periodPresetToggle'));closeMenu($('palettePickerMenu'),$('palettePickerToggle'));closeMenu($('fontPickerMenu'),$('fontPickerToggle'));closeMenu($('planMonthsMenu'),$('planMonthsToggle'));openMenu(categoryMenu,categoryToggle)});
+ categoryMenu?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-picker-value]');if(!b||!categorySelect)return;
+  categorySelect.value=b.dataset.pickerValue;categorySelect.dispatchEvent(new Event('change',{bubbles:true}));syncCategoryPicker();closeMenu(categoryMenu,categoryToggle);
+ });
+ categorySelect?.addEventListener('change',syncCategoryPicker);
+ const baseRender=window.render;
+ if(typeof baseRender==='function')window.render=function(...args){const result=baseRender.apply(this,args);syncCategoryPicker();return result};
+ syncCategoryPicker();
+
+ const periodSelect=$('periodPreset'),periodMenu=$('periodPresetMenu'),periodToggle=$('periodPresetToggle'),periodCurrent=$('periodPresetCurrent');
+ function syncPeriodPicker(){
+  if(!periodSelect||!periodMenu)return;
+  const options=[...periodSelect.options];
+  periodMenu.innerHTML=options.map(o=>optionHTML(o.value,o.textContent,o.value===periodSelect.value)).join('');
+  const current=options.find(o=>o.value===periodSelect.value)||options[0];
+  if(periodCurrent)periodCurrent.textContent=current?.textContent||'Seleccionar periodo';
+ }
+ periodToggle?.addEventListener('click',()=>{closeMenu(categoryMenu,categoryToggle);closeMenu($('palettePickerMenu'),$('palettePickerToggle'));closeMenu($('fontPickerMenu'),$('fontPickerToggle'));closeMenu($('planMonthsMenu'),$('planMonthsToggle'));openMenu(periodMenu,periodToggle)});
+ periodMenu?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-picker-value]');if(!b||!periodSelect)return;
+  periodSelect.value=b.dataset.pickerValue;periodSelect.dispatchEvent(new Event('change',{bubbles:true}));syncPeriodPicker();closeMenu(periodMenu,periodToggle);
+ });
+ periodSelect?.addEventListener('change',syncPeriodPicker);
+ syncPeriodPicker();
+ // Close newly-created picker menus when tapping elsewhere; retain their hidden select values.
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('#expenseCategoryPicker'))closeMenu(categoryMenu,categoryToggle);
+  if(!e.target.closest('#periodPresetPicker'))closeMenu(periodMenu,periodToggle);
+ });
+ // Match Add budget to the centred, large add-form actions used in Goals/Services/Pending.
+ const budgetHead=$('budgetBtn')?.closest('.budget-section-head');
+ if(budgetHead){budgetHead.classList.add('budget-section-head-v817');const b=$('budgetBtn');b.classList.add('budget-add-trigger');}
+})();
+</script>
+<style>
+/* v8.5 — hide inherited period bar correctly on non-period sections. */
+#periodBar[hidden]{display:none!important}
+/* Settings starts directly with the appearance controls, without a dead top gap. */
+#settings .settings-list{margin-top:0!important}
+#settings .settings-list>.setting:first-child{padding-top:3px!important}
+/* Budget action adopts the prominent, centred add-form treatment. */
+.budget-section-head-v817{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;gap:13px!important;text-align:center!important;margin-bottom:18px!important}
+.budget-section-head-v817 h2{justify-self:center!important;text-align:center!important;margin:0!important}
+.budget-section-head-v817 .budget-add-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:min(100%,310px)!important;min-width:220px!important;min-height:54px!important;height:auto!important;padding:13px 22px!important;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line))!important;background:var(--accent)!important;color:#fff!important;font-size:15px!important;font-weight:750!important;letter-spacing:-.15px!important;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 10%,transparent)!important}
+.budget-section-head-v817 .budget-add-trigger:hover{filter:brightness(.97);transform:translateY(-1px)}
+/* Unified popover controls for category and period selection. */
+.expenses-detail-controls .expense-category-picker{width:100%;min-width:0;max-width:none}
+.expense-category-picker .visual-picker-trigger{min-height:46px;padding:9px 13px;border-radius:15px}
+.expense-category-picker .visual-picker-trigger>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expense-category-picker .visual-picker-menu{left:0;right:auto;width:min(360px,calc(100vw - 34px));max-height:min(55vh,430px)}
+.period-preset-picker{width:100%;min-width:0;max-width:none}
+.period-preset-picker .visual-picker-trigger{min-height:48px}
+.period-preset-picker .visual-picker-menu{left:0;right:0;width:100%;max-height:300px}
+#periodPresetPicker .visual-picker-option[aria-selected="true"],#expenseCategoryPicker .visual-picker-option[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent)}
+body.dark #periodPresetPicker .visual-picker-menu,body.dark #expenseCategoryPicker .visual-picker-menu{background:var(--panel);border-color:var(--line)}
+@media(max-width:600px){.budget-section-head-v817 .budget-add-trigger{width:100%!important;max-width:340px!important;min-width:0!important;min-height:52px!important}.period-preset-picker .visual-picker-menu{max-height:260px}}
+</style>
 
 </body></html>

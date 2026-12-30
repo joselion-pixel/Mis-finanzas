@@ -1,7 +1,7 @@
 {
   "name": "Mi Finanzas",
   "short_name": "Mi Finanzas",
-  "description": "Administrador personal de finanzas",
+  "description": "Administrador personal de finanzas · Mi Finanzas v8.5",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "version": "8.5"
 }

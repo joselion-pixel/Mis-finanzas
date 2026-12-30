@@ -1,16 +1,16 @@
-MI FINANZAS v8.0.1 — INSTALACIÓN / ACTUALIZACIÓN
+MI FINANZAS v8.5 — INSTALACIÓN / ACTUALIZACIÓN
 
-1. Haz una copia de seguridad desde Ajustes y datos > Descargar JSON.
-2. Sustituye en la raíz de tu repositorio de GitHub Pages: index.html, manifest.json, sw.js y la carpeta icons/.
+1. Exporta un respaldo JSON desde Ajustes y datos antes de actualizar.
+2. Sustituye en la raíz del repositorio de GitHub Pages: index.html, manifest.json, sw.js y las carpetas icons/ y assets/.
 3. Confirma los cambios y espera a que GitHub Pages publique el sitio.
-4. Abre tu URL en Chrome y recarga. La PWA usa una caché v8.0.1 y actualiza el contenido desde la red cuando hay conexión.
+4. Abre la misma URL de la PWA. El service worker utiliza una caché v8.5 para servir los recursos nuevos.
 
-DATOS: conserva la misma clave localStorage de v7.9 (mi-finanzas-v1), por lo que no requiere migrar los movimientos. Los datos siguen guardándose localmente en cada navegador y no se sincronizan entre dispositivos. Exporta respaldos periódicos.
+DATOS: se conserva la clave localStorage mi-finanzas-v1. Los movimientos, presupuestos, metas, servicios, pagos pendientes y listas de compras mantienen su estructura.
 
-SIMULADOR: los importes simulados solo viven en la pantalla y no se guardan como movimientos reales. La modalidad histórica toma los registros como referencia de solo lectura.
+CAMBIOS v8.5:
+- Botón de Añadir ingreso con el mismo tratamiento visual destacado y centrado que las acciones de alta de formularios.
+- Rediseño de Planificación financiera, con jerarquía visual más clara, modos de simulación, campos agrupados y resultados destacados. Se conserva el cálculo y no se modifican movimientos reales.
+- Corrección de la carga del logotipo del menú lateral: la ruta coincide con el recurso precargado y cuenta con un icono alternativo si falta el archivo principal.
+- Tres tipografías locales adicionales: Courier New, Palatino e Impact. No requieren descargas externas.
 
-FILTRO DE PERIODO: se muestra en Resumen, Ingresos, Gastos y Hábitos financieros; se oculta en las secciones donde no aporta contexto temporal.
-
-GASTOS RECURRENTES: los movimientos se marcan manualmente. Los servicios programados aparecen como compromisos estimados, pero no generan gastos automáticamente.
-
-NOTA ANDROID: la PWA adapta el color del tema y respeta áreas seguras. La transparencia real de las barras de estado/navegación depende de Android y Chrome, no solo del HTML.
+La clave de almacenamiento no cambia. Actualiza el mismo sitio HTTPS y no borres los datos del navegador. El HTML independiente se entrega por separado.
