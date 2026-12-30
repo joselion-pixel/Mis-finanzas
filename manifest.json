@@ -1,15 +1,13 @@
 {
-  "id": "./",
-  "name": "Mi Finanzas — Administrador personal",
+  "name": "Mi Finanzas",
   "short_name": "Mi Finanzas",
-  "description": "Administrador personal de ingresos, gastos, metas y hábitos financieros.",
-  "lang": "es-MX",
+  "description": "Administrador personal de finanzas",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f4f6f8",
-  "theme_color": "#142235",
+  "background_color": "#eaf0f6",
+  "theme_color": "#203e5c",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "./icons/icon-192.png",

@@ -1,17 +1,16 @@
-MI FINANZAS — VERSIÓN 7.9
+MI FINANZAS v8.0.1 — INSTALACIÓN / ACTUALIZACIÓN
 
-Cambios:
-- El botón de información abre una tarjeta flotante calculando su posición a partir de las coordenadas reales del botón; ya no depende del flujo del encabezado o del final de la página.
-- El botón de información es pequeño y está en la esquina superior derecha del encabezado.
-- Se oculta el botón global redundante del encabezado en todas las secciones; cada sección conserva sus propias acciones.
-- Al abrir «Nuevo ingreso» desde Ingresos o «Nuevo gasto» desde Gastos, el tipo queda fijado y el selector de otras operaciones no aparece.
-- Al cerrar el formulario, el selector se restaura para otros contextos.
-- Se incrementó la versión de caché de la PWA.
+1. Haz una copia de seguridad desde Ajustes y datos > Descargar JSON.
+2. Sustituye en la raíz de tu repositorio de GitHub Pages: index.html, manifest.json, sw.js y la carpeta icons/.
+3. Confirma los cambios y espera a que GitHub Pages publique el sitio.
+4. Abre tu URL en Chrome y recarga. La PWA usa una caché v8.0.1 y actualiza el contenido desde la red cuando hay conexión.
 
-Actualización:
-1. Exporta un respaldo JSON.
-2. Extrae el ZIP.
-3. Sube index.html, manifest.json, sw.js e icons/ a la raíz de GitHub, reemplazando los anteriores.
-4. Confirma los cambios y espera a GitHub Pages.
-5. Abre la URL en Chrome y recarga; luego abre la PWA.
-No desinstales la aplicación ni borres los datos locales.
+DATOS: conserva la misma clave localStorage de v7.9 (mi-finanzas-v1), por lo que no requiere migrar los movimientos. Los datos siguen guardándose localmente en cada navegador y no se sincronizan entre dispositivos. Exporta respaldos periódicos.
+
+SIMULADOR: los importes simulados solo viven en la pantalla y no se guardan como movimientos reales. La modalidad histórica toma los registros como referencia de solo lectura.
+
+FILTRO DE PERIODO: se muestra en Resumen, Ingresos, Gastos y Hábitos financieros; se oculta en las secciones donde no aporta contexto temporal.
+
+GASTOS RECURRENTES: los movimientos se marcan manualmente. Los servicios programados aparecen como compromisos estimados, pero no generan gastos automáticamente.
+
+NOTA ANDROID: la PWA adapta el color del tema y respeta áreas seguras. La transparencia real de las barras de estado/navegación depende de Android y Chrome, no solo del HTML.
