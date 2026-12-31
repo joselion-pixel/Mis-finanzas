@@ -1,16 +1,17 @@
-MI FINANZAS v8.5 — INSTALACIÓN / ACTUALIZACIÓN
+MI FINANZAS v8.8.11 — ACTUALIZACIÓN
+
+Paquete PWA para GitHub Pages.
 
 1. Exporta un respaldo JSON desde Ajustes y datos antes de actualizar.
-2. Sustituye en la raíz del repositorio de GitHub Pages: index.html, manifest.json, sw.js y las carpetas icons/ y assets/.
-3. Confirma los cambios y espera a que GitHub Pages publique el sitio.
-4. Abre la misma URL de la PWA. El service worker utiliza una caché v8.5 para servir los recursos nuevos.
+2. Descomprime este paquete.
+3. Sustituye los archivos de la raíz del repositorio por los incluidos, conservando assets e icons.
+4. Espera a que GitHub Pages publique los cambios y vuelve a cargar la aplicación. Si se conserva la versión anterior, cierra y abre de nuevo la PWA o fuerza la actualización.
 
-DATOS: se conserva la clave localStorage mi-finanzas-v1. Los movimientos, presupuestos, metas, servicios, pagos pendientes y listas de compras mantienen su estructura.
+Se conserva la clave de almacenamiento local mi-finanzas-v1. No borres los datos del navegador.
 
-CAMBIOS v8.5:
-- Botón de Añadir ingreso con el mismo tratamiento visual destacado y centrado que las acciones de alta de formularios.
-- Rediseño de Planificación financiera, con jerarquía visual más clara, modos de simulación, campos agrupados y resultados destacados. Se conserva el cálculo y no se modifican movimientos reales.
-- Corrección de la carga del logotipo del menú lateral: la ruta coincide con el recurso precargado y cuenta con un icono alternativo si falta el archivo principal.
-- Tres tipografías locales adicionales: Courier New, Palatino e Impact. No requieren descargas externas.
-
-La clave de almacenamiento no cambia. Actualiza el mismo sitio HTTPS y no borres los datos del navegador. El HTML independiente se entrega por separado.
+Cambios v8.8.11:
+- Ajuste del fondo personalizado para usar el viewport grande estable (100lvh) en lugar del viewport dinámico (100dvh).
+- Evita que el tamaño de la capa se recalcule mientras Android muestra u oculta las barras del navegador durante el desplazamiento.
+- Se conserva la opacidad corregida de la versión 8.8.10.
+- Se mantiene la composición acelerada por GPU del fondo.
+- Se conservan el menú lateral y los recursos PWA.
