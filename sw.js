@@ -1,4 +1,4 @@
-const CACHE="mi-finanzas-v8.8.11";
+const CACHE="mi-finanzas-v8.9.15-goal-transfer-dropdowns";
 const CORE=["./","./index.html","./manifest.json","./assets/splash.webp","./icons/icon-192.png","./icons/logo-mark.png"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

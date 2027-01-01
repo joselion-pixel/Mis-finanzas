@@ -1,17 +1,38 @@
-MI FINANZAS v8.8.11 — ACTUALIZACIÓN
+MI FINANZAS v8.9.15 — AJUSTES DE TRANSFERENCIAS Y DESPLEGABLES DE METAS
 
 Paquete PWA para GitHub Pages.
 
+INSTALACIÓN / ACTUALIZACIÓN
 1. Exporta un respaldo JSON desde Ajustes y datos antes de actualizar.
 2. Descomprime este paquete.
-3. Sustituye los archivos de la raíz del repositorio por los incluidos, conservando assets e icons.
-4. Espera a que GitHub Pages publique los cambios y vuelve a cargar la aplicación. Si se conserva la versión anterior, cierra y abre de nuevo la PWA o fuerza la actualización.
+3. Sustituye los archivos de la raíz del repositorio por los incluidos, conservando las carpetas assets e icons.
+4. Espera a que GitHub Pages publique los cambios. Si se conserva la versión anterior, cierra y abre de nuevo la PWA o fuerza la actualización.
 
 Se conserva la clave de almacenamiento local mi-finanzas-v1. No borres los datos del navegador.
 
-Cambios v8.8.11:
-- Ajuste del fondo personalizado para usar el viewport grande estable (100lvh) en lugar del viewport dinámico (100dvh).
-- Evita que el tamaño de la capa se recalcule mientras Android muestra u oculta las barras del navegador durante el desplazamiento.
-- Se conserva la opacidad corregida de la versión 8.8.10.
-- Se mantiene la composición acelerada por GPU del fondo.
-- Se conservan el menú lateral y los recursos PWA.
+CAMBIOS v8.9.15
+- Metas de ahorro: panorama con metas activas, ahorro reservado, monto restante y progreso global.
+- Tarjetas compactas con progreso, excedente, fecha objetivo y aportación mensual necesaria.
+- Historial individual de cada meta, combinando aportaciones, retiros, saldos iniciales y transferencias internas.
+- El saldo inicial de una meta se registra como apertura interna y no como ingreso externo.
+- Aportaciones y retiros quedan vinculados a su meta y conservan su trazabilidad.
+- Transferencias entre ahorro libre y metas, y entre metas, sin generar ingresos ni gastos externos.
+- Transferencias reversibles desde el historial individual, siempre que el destino conserve el saldo necesario.
+- Estados de metas activas, completadas y archivadas.
+- Las metas archivadas conservan su dinero reservado y su historial; restaurar devuelve la meta como activa o completada según su saldo.
+- La eliminación definitiva se bloquea cuando existe saldo o historial, para proteger los registros financieros.
+- El formulario de creación de metas utiliza un patrón plegable coherente con el resto de la aplicación.
+- Aportaciones y retiros se registran desde un modal compacto.
+- Los movimientos internos de ahorro libre se excluyen del cálculo de ingresos externos y gastos.
+
+NOTA SOBRE DATOS
+Antes de actualizar, exporta un respaldo JSON. La nueva versión añade estructuras goalMovements y campos de estado a las metas existentes; la aplicación las inicializa de forma compatible con los datos anteriores.
+
+
+CAMBIOS v8.9.15
+- El selector de destinos de transferencia ya no muestra la meta de origen.
+- Ahorro libre permanece disponible como destino desde cualquier meta, incluso si su saldo actual es cero.
+- Los selectores de origen y destino usan menús visuales propios, coherentes con el diseño de la aplicación; se elimina el selector nativo de Android.
+- Metas completadas y archivadas despliegan sus paneles flotantes justo debajo del encabezado, sin desplazar el resto de la página.
+- Los paneles permiten desplazamiento interno cuando contienen muchas metas y se cierran al abrir el otro grupo.
+
