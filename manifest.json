@@ -1,7 +1,7 @@
 {
   "name": "Mi Finanzas",
   "short_name": "Mi Finanzas",
-  "description": "Administrador personal de finanzas · Rediseño de metas de ahorro · Mi Finanzas v8.9.15",
+  "description": "Validación de extensiones, arranque y actualización segura · Mi Finanzas 9.0.15",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -22,5 +22,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "8.9.15"
+  "version": "9.0.15"
 }

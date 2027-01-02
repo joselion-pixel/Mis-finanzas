@@ -1,38 +1,40 @@
-MI FINANZAS v8.9.15 — AJUSTES DE TRANSFERENCIAS Y DESPLEGABLES DE METAS
+MI FINANZAS 9.0.15 — VALIDACIÓN DE ARRANQUE Y ACTUALIZACIÓN PWA
 
-Paquete PWA para GitHub Pages.
+Esta compilación parte de Mi Finanzas 9.0.14. Conserva el diseño, la clave de almacenamiento local mi-finanzas-v1 y la estructura de los datos financieros.
 
-INSTALACIÓN / ACTUALIZACIÓN
-1. Exporta un respaldo JSON desde Ajustes y datos antes de actualizar.
-2. Descomprime este paquete.
-3. Sustituye los archivos de la raíz del repositorio por los incluidos, conservando las carpetas assets e icons.
-4. Espera a que GitHub Pages publique los cambios. Si se conserva la versión anterior, cierra y abre de nuevo la PWA o fuerza la actualización.
+CAMBIOS DE ESTA ENTREGA
+- El diagnóstico de arranque informa las extensiones requeridas, registradas y faltantes.
+- Las extensiones requeridas son: i18n, schedules, account, preferences, dialogs, sectionHeader e history.
+- El registro del service worker utiliza updateViaCache="none" para evitar que el navegador reutilice una copia HTTP antigua del script de actualización.
+- El service worker usa una caché propia versionada como mi-finanzas-v9.0.15-app.
+- La activación solo elimina cachés antiguas cuyo nombre pertenece al espacio mi-finanzas-v*. No elimina cachés de otras aplicaciones en el mismo origen.
+- Las peticiones de terceros y las de otras rutas/aplicaciones quedan fuera del control de este service worker.
+- La navegación usa estrategia network-first con fallback offline a index.html.
+- Los recursos locales usan cache-first y, ante un fallo de red, no reciben erróneamente index.html como sustituto.
+- El service worker no borra localStorage ni IndexedDB; se conserva mi-finanzas-v1.
 
-Se conserva la clave de almacenamiento local mi-finanzas-v1. No borres los datos del navegador.
+VALIDACIONES REALIZADAS EN ESTA ENTREGA
+- Inspección del orden de scripts: los siete grupos requeridos se registran antes de la inicialización de MFFinanceCore.
+- El diagnóstico registra el resultado de inicialización financiera, inicialización general y extensiones ausentes.
+- Revisión de integridad de los archivos empaquetados y coincidencia byte por byte entre index.html y la versión HTML independiente.
+- Validación sintáctica de los bloques JavaScript.
+- Pruebas aisladas del ciclo de vida del service worker: instalación, activación, aislamiento de cachés, navegación offline, recursos estáticos, peticiones de terceros y métodos no GET.
 
-CAMBIOS v8.9.15
-- Metas de ahorro: panorama con metas activas, ahorro reservado, monto restante y progreso global.
-- Tarjetas compactas con progreso, excedente, fecha objetivo y aportación mensual necesaria.
-- Historial individual de cada meta, combinando aportaciones, retiros, saldos iniciales y transferencias internas.
-- El saldo inicial de una meta se registra como apertura interna y no como ingreso externo.
-- Aportaciones y retiros quedan vinculados a su meta y conservan su trazabilidad.
-- Transferencias entre ahorro libre y metas, y entre metas, sin generar ingresos ni gastos externos.
-- Transferencias reversibles desde el historial individual, siempre que el destino conserve el saldo necesario.
-- Estados de metas activas, completadas y archivadas.
-- Las metas archivadas conservan su dinero reservado y su historial; restaurar devuelve la meta como activa o completada según su saldo.
-- La eliminación definitiva se bloquea cuando existe saldo o historial, para proteger los registros financieros.
-- El formulario de creación de metas utiliza un patrón plegable coherente con el resto de la aplicación.
-- Aportaciones y retiros se registran desde un modal compacto.
-- Los movimientos internos de ahorro libre se excluyen del cálculo de ingresos externos y gastos.
+LIMITACIONES
+- No se completó una prueba física en un dispositivo Android.
+- La actualización real sobre una PWA instalada previamente requiere validación en el dispositivo/origen donde esté instalada.
+- Antes de sustituir una instalación habitual, exporta un respaldo JSON desde Ajustes y datos.
 
-NOTA SOBRE DATOS
-Antes de actualizar, exporta un respaldo JSON. La nueva versión añade estructuras goalMovements y campos de estado a las metas existentes; la aplicación las inicializa de forma compatible con los datos anteriores.
+ACTUALIZACIÓN RECOMENDADA
+1. Exporta un respaldo JSON desde Ajustes y datos.
+2. Publica index.html, sw.js, manifest.json, assets/ e icons/ en la misma ruta y origen de la PWA.
+3. No cambies ni borres el almacenamiento del navegador: la aplicación conserva la clave mi-finanzas-v1.
+4. Abre la PWA con conexión. El navegador descarga e instala la caché mi-finanzas-v9.0.15-app.
+5. Cierra y vuelve a abrir la aplicación o recarga la página para comprobar la versión visible 9.0.15.
+6. Comprueba que siguen presentes los movimientos, metas, servicios, presupuestos, pendientes, listas y preferencias.
 
-
-CAMBIOS v8.9.15
-- El selector de destinos de transferencia ya no muestra la meta de origen.
-- Ahorro libre permanece disponible como destino desde cualquier meta, incluso si su saldo actual es cero.
-- Los selectores de origen y destino usan menús visuales propios, coherentes con el diseño de la aplicación; se elimina el selector nativo de Android.
-- Metas completadas y archivadas despliegan sus paneles flotantes justo debajo del encabezado, sin desplazar el resto de la página.
-- Los paneles permiten desplazamiento interno cuando contienen muchas metas y se cierran al abrir el otro grupo.
-
+ARCHIVOS
+- index.html: aplicación completa.
+- sw.js: service worker versionado y aislado por namespace.
+- manifest.json: manifiesto de la versión 9.0.15.
+- assets/ y icons/: recursos gráficos de la aplicación.
